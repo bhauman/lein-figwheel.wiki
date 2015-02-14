@@ -26,10 +26,8 @@ user> (use 'figwheel-sidecar.repl-api)
 user> (cljs-repl)
 ```
 
-This will launch the Figwheel REPL.
-
+This will launch the Figwheel REPL and you will see:
 ```
-
 Launching ClojureScript REPL for build: example
 Figwheel Controls:
           (stop-autobuild)           ;; stops Figwheel autobuilder
