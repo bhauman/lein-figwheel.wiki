@@ -18,13 +18,15 @@ Adding the `:nrepl-port` to the config will cause figwheel to start an
 nREPL server into the running Figwheel process. This nREPL server has Cider 
 and Piggieback middleware included.
 
+### Connect to nREPL
+
 Next connect to the nREPL server with your editor or some other nREPL client:
 In Emacs this is: M-x cider-connect
 
 Once you are connected to nREPL server you can start a Figwheel CLJS REPL 
 into your running CLJS application.
 
-### Start Figwheel REPL
+### Start Figwheel REPL within nREPL
 ```
 user> (use 'figwheel-sidecar.repl-api)
 user> (cljs-repl)
