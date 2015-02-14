@@ -1,8 +1,8 @@
-# Using the Figwheel REPL within NRepl
+# Using the Figwheel REPL within Nrepl
 
 Note: this is initial support, someone needs to take these pieces and create nrepl middleware.
 
-To enable an NRepl connection to the running Fighweel system:
+To enable an nREPL connection to the running Fighweel system:
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
@@ -12,13 +12,13 @@ Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
 
 Adding the `:nrepl-port` to the config will cause figwheel to start an 
-NRepl server into the running Figwheel process. This NRepl server has Cider 
+nREPL server into the running Figwheel process. This nREPL server has Cider 
 and Piggieback middleware included.
 
-Next connect to the Nrepl server with your editor some other client:
+Next connect to the nREPL server with your editor some other client:
 In Emacs this is: M-x cider-connect
 
-Once you are connected to Nrepl you can do this to get a Figwheel CLJS REPL 
+Once you are connected to nREPL you can do this to get a Figwheel CLJS REPL 
 into your running CLJS application.
 
 ```
@@ -32,7 +32,7 @@ It is interesting to note that all the Figwheel system control functions that
 are available in the Figwheel REPL are also available in the `figwheel-sidecar.repl-api` 
 namespace.
 
-You can see the docs for the api in typing:
+You can see the docs for the api in nREPL like so (you must be back at the nREPL prompt):
 ```
 user> (api-help)
 ```
