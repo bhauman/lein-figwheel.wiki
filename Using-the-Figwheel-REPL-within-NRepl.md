@@ -15,10 +15,10 @@ Adding the `:nrepl-port` to the config will cause figwheel to start an
 nREPL server into the running Figwheel process. This nREPL server has Cider 
 and Piggieback middleware included.
 
-Next connect to the nREPL server with your editor some other client:
+Next connect to the nREPL server with your editor or some other nREPL client:
 In Emacs this is: M-x cider-connect
 
-Once you are connected to nREPL you can do this to get a Figwheel CLJS REPL 
+Once you are connected to nREPL server you can start a Figwheel CLJS REPL 
 into your running CLJS application.
 
 ```
@@ -46,6 +46,9 @@ Figwheel Controls:
 Prompt will show when figwheel connects to your application
 Type `:cljs/quit` to stop the ClojureScript REPL
 ```
+When you do this make sure that you have your app open in a browser (or other host).
+You may need to refresh the browser to get your `cljs.user>` REPL prompt to show up.
+
 It is interesting to note that all the Figwheel system control functions that
 are available in the Figwheel REPL are also available in the `figwheel-sidecar.repl-api` 
 namespace.
@@ -70,7 +73,7 @@ Starts a Figwheel autobuild process for the builds associated with the provided 
 stop-autobuild  ([])
 Stops the currently running autobuild process.
 
-build-once  ([& ids])
+build-once  ([& ids])˘
 Compiles the builds with the provided build ids (or the current default ids) once.
 
 clean-builds  ([& ids])
@@ -89,6 +92,7 @@ add-dep  ([dep])
 Attempts to add a maven dependency from clojars.
 ```
 
+So all these functions are available within the Clojure nREPL for your convenience.
 
 
 
