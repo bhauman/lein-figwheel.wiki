@@ -96,6 +96,11 @@ Attempts to add a maven dependency from clojars.
 
 So all these functions are available within the Clojure nREPL for your convenience.
 
+## Emacs Cider notes
+
+* dont set `cider-repl-use-pretty-printing` to `t` it will cause the Figwheel REPL to
+  error because ClojureScript doesn't have pprint yet
+
 
 
 
