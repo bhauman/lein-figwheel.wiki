@@ -4,6 +4,7 @@
 
 Note: this is initial support, someone needs to take these pieces and create nrepl middleware.
 
+### Config
 To enable an nREPL connection to the running Fighweel system:
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
@@ -23,6 +24,7 @@ In Emacs this is: M-x cider-connect
 Once you are connected to nREPL server you can start a Figwheel CLJS REPL 
 into your running CLJS application.
 
+### Start Figwheel REPL
 ```
 user> (use 'figwheel-sidecar.repl-api)
 user> (cljs-repl)
@@ -50,6 +52,8 @@ Type `:cljs/quit` to stop the ClojureScript REPL
 ```
 When you do this make sure that you have your app open in a browser (or other host).
 You may need to refresh the browser to get your `cljs.user>` REPL prompt to show up.
+
+### Figwheel system api available in nREPL 
 
 It is interesting to note that all the Figwheel system control functions that
 are available in the Figwheel REPL are also available in the `figwheel-sidecar.repl-api` 
