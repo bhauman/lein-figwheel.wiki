@@ -1,5 +1,7 @@
 # Using the Figwheel REPL within Nrepl
 
+**THIS FEATURE HAS NOT LANDED YET**
+
 Note: this is initial support, someone needs to take these pieces and create nrepl middleware.
 
 To enable an nREPL connection to the running Fighweel system:
