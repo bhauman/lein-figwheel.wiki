@@ -5,7 +5,7 @@
 Note: this is initial support, someone needs to take these pieces and create nrepl middleware.
 
 ### Config
-To enable an nREPL connection to the running Fighweel system:
+To enable an nREPL connection to the running Figwheel system:
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
