@@ -1,6 +1,6 @@
 # Using the Figwheel REPL within Nrepl
 
-#### Right now this only works for ClojureScript 2843 and 2850
+#### The nREPL CLJS landscape is in flux right now, so your mileage may vary
 
 ### Config
 To enable an nREPL connection to the running Figwheel system:
