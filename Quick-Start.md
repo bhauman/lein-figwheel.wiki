@@ -37,7 +37,7 @@ Now you will need edit the `project.clj` as follows:
   :dependencies [[org.clojure/clojure "1.6.0"]
                  [org.clojure/clojurescript "0.0-3211"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.2.9"]]
+            [lein-figwheel "0.3.0-SNAPSHOT"]]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
