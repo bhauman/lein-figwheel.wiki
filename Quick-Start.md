@@ -55,7 +55,7 @@ lein figwheel
 
 You should see a bunch of clojure libraries get downloaded and installed into your local maven repository (which happens to be in `~/.m2` on my Mac).
 
-After that figwheel will start up, compile your `hello_seymore.core` library and try to start a repl, BUT THE REPL WILL NOT START, sorry for the caps but this behavior is expected.
+After that figwheel will start up, compile your `hello-seymore.core` library and try to start a repl, BUT THE REPL WILL NOT START, sorry for the caps but this behavior is expected.
 
 Type **Ctrl-C** to quit the figwheel process.
 
