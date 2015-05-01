@@ -184,7 +184,15 @@ And of course don't forget to add a link to your css in the `index.html`:
 </html>
 ```
 
+Now restart figwheel and edit the `style.css`:
 
+```css
+body {
+  background-color: green;
+}
+```
+
+Your page in the browser should now be green and not black. Without reloading the page!
 
 ### Opting out of autoreloading
 
