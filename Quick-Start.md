@@ -89,7 +89,7 @@ Now of course if you want to run your program you will have to have an HTML file
 
 Edit the `index.html` file to look like this:
 
-```
+```html
 <!DOCTYPE html>
 <html>
   <head></head>
@@ -168,8 +168,6 @@ Edit the `project.clj`
    }
 )
 ```
-
-
 
 ### Opting out of autoreloading
 
