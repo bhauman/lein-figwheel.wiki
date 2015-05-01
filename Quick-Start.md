@@ -136,3 +136,24 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 > Please remember that you are responsible for writing reloadable code! :)
 
+### Opting out of autoreloading
+
+You may not want to have your code auto-reloaded but still want to benefit from figwheel's autoreloading and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
+
+In this case your build config would look like this:
+
+```clojure
+(defproject hello-seymore "0.1.0-SNAPSHOT"
+  :dependencies [[org.clojure/clojure "1.6.0"]
+                 [org.clojure/clojurescript "0.0-3211"]]
+  :plugins [[lein-cljsbuild "1.0.5"]
+            [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :cljsbuild {
+    :builds [{:id "dev"
+              :source-paths ["src"]
+              :figwheel { :autoload false } ;; <<- add this
+              :compiler {:main hello-seymore.core } 
+             }]
+   })
+```
+ 
