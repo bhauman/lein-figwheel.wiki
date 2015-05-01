@@ -217,7 +217,11 @@ In this case your build config would look like this:
 
 ### Serving assets with figwheel's built-in webserver.
 
-Figwheel has a built-in webserver and in order to use it you will have to place your assets in `resources/public`.
+It is recommended that if you start needing a server to serve your ClojureScript assets that you just bite the bullet and write your own.  But for convenience Figwheel has a built-in webserver. In order to use it you will have to place your assets in `resources/public`.
+
+Following the example we are using you would need to make these changes:
+
+
 
 
  
