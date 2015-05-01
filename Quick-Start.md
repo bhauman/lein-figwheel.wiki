@@ -247,7 +247,7 @@ Now you need to change your build config to output your compiled ClojureScript t
                          :output-dir "resources/public/cljs/out"} 
              }]
    }
-   :figwheel { ;; <-- add server level config here
+   :figwheel {
       :css-dirs ["css"]
    }
 )
