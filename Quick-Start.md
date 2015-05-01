@@ -41,7 +41,7 @@ Now you will need edit the `project.clj` as follows.
               :source-paths ["src"]
               :figwheel true
               :compiler {:main hello-seymore.core
-                         :optimizations :none 
+                         :optimizations :none} 
              }]
    }
 }
