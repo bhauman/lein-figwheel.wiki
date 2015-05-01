@@ -1,6 +1,6 @@
 **This under edit and is being targeted to the next release of figwheel 0.3.0**
 
-This is a quick introduction to figwheel that will hopefully provide you enough information to use figwheel in a productive way.
+This is a quick introduction to figwheel that will hopefully provide you enough information to use figwheel in a productive way. Its aim is to put the reader into a position of empowerment not bewilderment.
 
 This **Quick Start** fills the same role as the ClojureScript [Quick Start](https://github.com/clojure/clojurescript/wiki/Quick-Start). Please see that Quick Start for a solid introduction to how to use the ClojureScript compiler.
 
@@ -261,4 +261,3 @@ So now we have changed where the compiler is placing the compiled assets.  It's 
 ### Taking advantage of Broadcast
 
 Figwheel can broadcast changes to all connected devices.
-
