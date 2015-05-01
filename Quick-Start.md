@@ -267,10 +267,26 @@ So now we have changed where the compiler is placing the compiled assets.  It's 
  
 Now you can restart figwheel.
 
-Can now find your application at `http://localhost:3449/index.html`.
-
+You can now find your application at `http://localhost:3449/index.html`
 
 ### Wiring up an `on-reload` hook
+
+When you are live reloading code the likelihood that you are going to need to do something after new code has been reloaded is pretty high.
+
+You can do this by creating a function that figwheel will call after your new compiled CLJS is loaded.
+
+Add a `reload` function to `src/hello_seymore/core.cljs`:
+
+```clojure
+(ns hello-seymore.core)
+
+(.log js/console "Hey Seymore! wts goin' on?")
+
+(defn reload []
+  (.log js/console "This get's called on every reload."))
+```
+
+Now `reload` will get called on every reload, even if you are editing and saving a separate file.
 
 
 ### Taking advantage of Broadcast
