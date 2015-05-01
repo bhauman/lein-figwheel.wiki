@@ -255,6 +255,11 @@ Now you need to change your build config to output your compiled ClojureScript t
 
 So now we have changed where the compiler is placing the compiled assets.  It's very important to get `:asset-path` correct otherwise `main.js` will have code that doesn't point to your compiled assets and this of course will cause things to not work at all.
  
+Now you can restart figwheel.
+
+And instead of loading your application from the file system you can now find it at `http://localhost:3449/index.html`.
+
+
 ### Wiring up an `on-reload` hook
 
 
