@@ -163,7 +163,8 @@ Edit the `project.clj`
               :compiler {:main hello-seymore.core } 
              }]
    }
-   :figwheel {
+   
+   :figwheel { ;; <-- add server level config here
       :css-dirs ["css"]
    }
 )
