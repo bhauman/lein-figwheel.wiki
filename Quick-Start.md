@@ -28,7 +28,7 @@ Edit `src/hello_seymore/core.cljs` to look like:
 
 ```
 
-Now you will need edit the `project.clj` as follows.
+Now you will need edit the `project.clj` as follows:
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
