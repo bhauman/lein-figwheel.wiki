@@ -8,10 +8,11 @@ To use this tutorial you need to have [leiningen](http://leiningen.org/) install
 
 ### The minimal setup
 
-Create a directory to work in called `hello_seymore`. Change into that directory and create a ClojureScript source file.
+Create a directory to work in called `hello_seymore`. Change into that directory and create a ClojureScript source file and project.clj.
 
 ```
 mkdir hello_seymore
+touch project.clj
 mkdir -p src/hello_seymore
 touch src/hello_seymore/core.cljs
 ```
@@ -23,5 +24,15 @@ Edit `src/hello_seymore/core.cljs` to look like:
 
 (.log js/console "Hey Seymore sup?!")
 
+```
+
+Now you will need edit the `project.clj` as follows.
+
+```clojure
+(defproject hello-seymore "0.1.0-SNAPSHOT"
+  :dependencies [[org.clojure/clojure "1.6.0"]
+                 [org.clojure/clojurescript "0.0-3195"]]
+  
+]
 ```
 
