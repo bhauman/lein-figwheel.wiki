@@ -221,7 +221,13 @@ It is recommended that if you start needing a server to serve your ClojureScript
 
 Following the example we are using you would need to make these changes:
 
+Move your assets into `resources/public`:
 
+```bash
+mkdir -p resources/public
+$ mv index.html resources/public
+$ mv 
+```
 
 
  
