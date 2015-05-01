@@ -99,7 +99,11 @@ Edit the `index.html` file to look like this:
 </html>
 ```
 
+Now run figwheel again:
 
+```
+$ lein figwheel
+```
 
-
+and load the `index.html` in the browser **from the filesystem**. So the location bar in your browser should have a `file://<...>/hello_seymore/index.html` url in it.
 
