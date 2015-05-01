@@ -225,9 +225,31 @@ Move your assets into `resources/public`:
 
 ```bash
 mkdir -p resources/public
-$ mv index.html resources/public
-$ mv 
+$ mv index.html css resources/public
 ```
 
+Now you need to change your build config to output your compiled ClojureScript to `resources/public` as well. For good measure we will place them in a `cljs` directory.
+
+```clojure
+(defproject hello-seymore "0.1.0-SNAPSHOT"
+  :dependencies [[org.clojure/clojure "1.6.0"]
+                 [org.clojure/clojurescript "0.0-3211"]]
+  :plugins [[lein-cljsbuild "1.0.5"]
+            [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :cljsbuild {
+    :builds [{:id "dev"
+              :source-paths ["src"]
+              :figwheel true
+              :compiler {:main hello-seymore.core 
+                         :asset-path "cljs/out"
+                         :output-to  "resources/public/cljs/main.js"
+                         :output-dir "resources/public/cljs/out"} 
+             }]
+   }
+   :figwheel { ;; <-- add server level config here
+      :css-dirs ["css"]
+   }
+)
+```
 
  
