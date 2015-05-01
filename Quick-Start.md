@@ -49,3 +49,11 @@ Now you will need edit the `project.clj` as follows:
 }
 ```
 
+At this point make sure you are in the project root directory `hello_seymore` and run figwheel as follows:
+
+```
+lein figwheel
+```
+
+You should see a bunch of clojure libraries get downloaded and installed into your local maven repository (which happens to be in `~/.m2` on my Mac).
+
