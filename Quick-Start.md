@@ -169,6 +169,23 @@ Edit the `project.clj`
 )
 ```
 
+And of course don't forget to add a link to your css in the `index.html`:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- add link here -->
+    <link href="css/style.css" rel="stylesheet" type="text/css"> 
+  </head>
+  <body>
+    <script src="main.js" type="text/javascript"></script>
+  </body>
+</html>
+```
+
+
+
 ### Opting out of autoreloading
 
 You may not want to have your code auto-reloaded but still want to benefit from figwheel's autoreloading and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
