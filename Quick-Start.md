@@ -73,7 +73,7 @@ target
 
 So some new files have been created. The `main.js` file and the `out` directory contain your compiled ClojureScript code.
 
-If you look at the contents of `main.js` you will see.
+If you look at the contents of `main.js` you will see:
 
 ```
 if(typeof goog == "undefined") document.write('<script src="out/goog/base.js"></script>');
@@ -83,8 +83,21 @@ document.write('<script>if (typeof goog != "undefined") { goog.require("hello_se
 document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwheel.connect\"); }</script>");
 ```
 
-The last line of `main.js` loads the code that will be connecting back to the figwheel server.
+The last line of `main.js` loads the code that will be connecting back to the figwheel server. This is what will enable figwheel to communicate with your running application.
 
+Now of course if you want to run your program you will have to have an HTML file and load it in a browser.
+
+Edit the `index.html` file to look like this:
+
+```
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <script src="main.js" type="text/javascript"></script>
+  </body>
+</html>
+```
 
 
 
