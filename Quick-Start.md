@@ -83,7 +83,7 @@ document.write('<script>if (typeof goog != "undefined") { goog.require("hello_se
 document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwheel.connect\"); }</script>");
 ```
 
-The last line of `main.js` loads the code that will be connecting back to the figwheel server. This code is created automatically and you can see it in `target/figwheel_templ/dev/figwheel/connect.cljs`. This file will change depending on how you change your build's `:figwheel` parameters.
+The last line of `main.js` loads the code that will be connecting back to the figwheel server.
 
 
 
