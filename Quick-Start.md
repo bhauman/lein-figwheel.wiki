@@ -169,6 +169,8 @@ Edit the `project.clj`
 )
 ```
 
+
+
 ### Opting out of autoreloading
 
 You may not want to have your code auto-reloaded but still want to benefit from figwheel's autoreloading and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
