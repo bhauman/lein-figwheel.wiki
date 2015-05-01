@@ -140,7 +140,7 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 Figwheel will autoreload css as well. You will need to add server level configuration to get this feature.
 
-First create a CSS file `style.css`.
+First create a CSS file `css/style.css`.
 
 ```css
 body {
@@ -150,6 +150,24 @@ body {
 
 Edit the `project.clj`
 
+```clojure
+(defproject hello-seymore "0.1.0-SNAPSHOT"
+  :dependencies [[org.clojure/clojure "1.6.0"]
+                 [org.clojure/clojurescript "0.0-3211"]]
+  :plugins [[lein-cljsbuild "1.0.5"]
+            [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :cljsbuild {
+    :builds [{:id "dev"
+              :source-paths ["src"]
+              :figwheel true
+              :compiler {:main hello-seymore.core } 
+             }]
+   }
+   :figwheel {
+      :css-dirs ["css"]
+   }
+)
+```
 
 ### Opting out of autoreloading
 
