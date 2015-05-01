@@ -14,6 +14,7 @@ Create a directory to work in called `hello_seymore`. Change into that directory
 
 ```
 mkdir hello_seymore
+cd hello_seymore
 touch project.clj
 touch index.html
 mkdir -p src/hello_seymore
