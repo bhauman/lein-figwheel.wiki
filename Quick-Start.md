@@ -257,7 +257,7 @@ So now we have changed where the compiler is placing the compiled assets.  It's 
  
 Now you can restart figwheel.
 
-And instead of loading your application from the file system you can now find it at `http://localhost:3449/index.html`.
+Can now find your application at `http://localhost:3449/index.html`.
 
 
 ### Wiring up an `on-reload` hook
