@@ -196,7 +196,7 @@ Your page in the browser should now be green and not black. Without reloading th
 
 ### Opting out of autoreloading
 
-You may not want to have your code auto-reloaded but still want to benefit from figwheel's autoreloading and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
+You may not want to have your code auto-reloaded but still want to benefit from figwheel's auto-building and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
 
 In this case your build config would look like this:
 
