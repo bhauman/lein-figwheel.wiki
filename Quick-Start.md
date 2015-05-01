@@ -120,3 +120,18 @@ If you get `3` as a response then you have successfully set up figwheel!!
 Also, go ahead and open up the browser's dev tools so you can see the messages from figwheel. You should see something like this:
 
 ![figwheel messages in the console](http://rigsomelight.com/assets/images/figwheel-starting-output.png)
+
+Now go back to your `src/hello_seymore/core.cljs` file and change the line that looks like:
+
+```clojure
+(.log js/console "Hey Seymore sup?!")
+```
+to
+```clojure
+(.log js/console "Hey Seymore! wts goin' on?")
+```
+and save the file. You should now see `Hey Seymore! wts goin' on?` printed in the dev console of your browser.
+
+
+
+
