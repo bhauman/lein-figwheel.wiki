@@ -107,3 +107,12 @@ $ lein figwheel
 
 and load the `index.html` in the browser **from the filesystem**. So the location bar in your browser should have a `file://<...>/hello_seymore/index.html` url in it.
 
+Change back to the terminal where figwheel is starting and when it finishes you should see a REPL prompt.  
+
+Go ahead and type some ClojureScript at the REPL prompt:
+```clojure
+=> (+ 1 2 3)
+3 
+```
+
+If you get three as a response then you have successfully set up figwheel.
