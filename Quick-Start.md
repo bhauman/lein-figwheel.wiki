@@ -136,6 +136,10 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 > Please remember that you are responsible for writing reloadable code! :)
 
+### Auto-reloading CSS
+
+Figwheel will autoreload css as well.
+
 ### Opting out of autoreloading
 
 You may not want to have your code auto-reloaded but still want to benefit from figwheel's autoreloading and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
@@ -156,4 +160,10 @@ In this case your build config would look like this:
              }]
    })
 ```
+
+### Serving assets with figwheel's built-in webserver.
+
+Figwheel has a built-in webserver and in order to use it you will have to place your assets in `resources/public`.
+
+
  
