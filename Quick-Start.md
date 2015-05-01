@@ -10,11 +10,12 @@ To use this tutorial you need to have [leiningen](http://leiningen.org/) install
 
 ### The minimal setup
 
-Create a directory to work in called `hello_seymore`. Change into that directory and create a ClojureScript source file and project.clj.
+Create a directory to work in called `hello_seymore`. Change into that directory and create a ClojureScript source file, a project file and an index.html.
 
 ```
 mkdir hello_seymore
 touch project.clj
+touch index.html
 mkdir -p src/hello_seymore
 touch src/hello_seymore/core.cljs
 ```
