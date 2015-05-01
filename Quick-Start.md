@@ -1,4 +1,4 @@
-** This under edit and is being targeted to the next release of figwheel 0.3.0**
+**This under edit and is being targeted to the next release of figwheel 0.3.0**
 
 This is a quick introduction to figwheel that hopefully will provide you enough information to use figwheel in a productive way.
 
