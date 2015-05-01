@@ -138,7 +138,18 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 ### Auto-reloading CSS
 
-Figwheel will autoreload css as well.
+Figwheel will autoreload css as well. You will need to add server level configuration to get this feature.
+
+First create a CSS file `style.css`.
+
+```css
+body {
+  background-color: black;
+}
+```
+
+Edit the `project.clj`
+
 
 ### Opting out of autoreloading
 
