@@ -72,6 +72,9 @@ target
 ```
 
 So some new file have been created. The `main.js` file and the `out` directory contain your compiled code.
+
+If you look at the contents of `main.js` you will see.
+
 ```
 if(typeof goog == "undefined") document.write('<script src="out/goog/base.js"></script>');
 document.write('<script src="out/cljs_deps.js"></script>');
@@ -79,3 +82,4 @@ document.write('<script>if (typeof goog != "undefined") { goog.require("hello_se
 
 document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwheel.connect\"); }</script>");
 ```
+
