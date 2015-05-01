@@ -57,10 +57,25 @@ You should see a bunch of clojure libraries get downloaded and installed into yo
 
 After that figwheel will start up, compile your `hello_seymore.core` library and try to start a repl, BUT THE REPL WILL NOT START, sorry for the caps but this behavior is expected.
 
+Type **Ctrl-C** to quit the figwheel process.
+
 If you list your project directory you should see this:
 ```
 $ ls
-
+figwheel_server.log
+index.html
+main.js
+out
+project.clj
+src
+target
 ```
 
+So some new file have been created. The `main.js` file and the `out` directory contain your compiled code.
+```
+if(typeof goog == "undefined") document.write('<script src="out/goog/base.js"></script>');
+document.write('<script src="out/cljs_deps.js"></script>');
+document.write('<script>if (typeof goog != "undefined") { goog.require("hello_seymore.core"); } else { console.warn("ClojureScript could not load :main, did you forget to specify :asset-path?"); };</script>');
 
+document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwheel.connect\"); }</script>");
+```
