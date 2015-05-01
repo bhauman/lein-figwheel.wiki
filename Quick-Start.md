@@ -136,6 +136,16 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 > Please remember that you are responsible for writing reloadable code! :)
 
+### Pro-tip: tail the fighweel_server.log
+
+When working with figwheel you should really have a separate terminal open to watch the `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
+
+So open another terminal and type:
+
+```bash
+$ tail -f figwheel_server.log
+```
+
 ### Auto-reloading CSS
 
 Figwheel will autoreload css as well. You will need to add some server level configuration to get this feature.
