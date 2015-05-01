@@ -138,7 +138,7 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 ### Auto-reloading CSS
 
-Figwheel will autoreload css as well. You will need to add server level configuration to get this feature.
+Figwheel will autoreload css as well. You will need to add some server level configuration to get this feature.
 
 First create a CSS file `css/style.css`.
 
@@ -163,7 +163,6 @@ Edit the `project.clj`
               :compiler {:main hello-seymore.core } 
              }]
    }
-   
    :figwheel { ;; <-- add server level config here
       :css-dirs ["css"]
    }
