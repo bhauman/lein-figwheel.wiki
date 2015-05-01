@@ -71,7 +71,7 @@ src
 target
 ```
 
-So some new file have been created. The `main.js` file and the `out` directory contain your compiled code.
+So some new files have been created. The `main.js` file and the `out` directory contain your compiled ClojureScript code.
 
 If you look at the contents of `main.js` you will see.
 
