@@ -44,8 +44,7 @@ Now you will need edit the `project.clj` as follows:
               :figwheel true
               :compiler {:main hello-seymore.core } 
              }]
-   }
-}
+   })
 ```
 
 At this point make sure you are in the project root directory `hello_seymore` and run figwheel as follows:
