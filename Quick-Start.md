@@ -132,6 +132,7 @@ to
 ```
 and save the file. You should now see `Hey Seymore! wts goin' on?` printed in the dev console of your browser.
 
+Congratulations!! You have set up figwheel and your code is getting loaded into the browser as you save it.
 
-
+> Please remember that you are responsible for writing reloadable code! :)
 
