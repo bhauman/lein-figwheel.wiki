@@ -115,4 +115,6 @@ Go ahead and type some ClojureScript at the REPL prompt:
 3 
 ```
 
-If you get three as a response then you have successfully set up figwheel.
+If you get `3` as a response then you have successfully set up figwheel!!
+
+Also, go ahead and open up the browser's dev tools so you can see the messages from figwheel.
