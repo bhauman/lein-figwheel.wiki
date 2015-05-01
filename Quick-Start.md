@@ -59,5 +59,10 @@ You should see a bunch of clojure libraries get downloaded and installed into yo
 
 After that figwheel will start up, compile your `hello_seymore.core` library and try to start a repl, BUT THE REPL WILL NOT START, sorry for the caps but this behavior is expected.
 
+You list your project directory you should see this:
+```
+$ ls
+
+```
 
 
