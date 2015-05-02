@@ -207,7 +207,9 @@ After you make this change you will see that the state of the program will persi
 
 Something else to notice is a that the call to `add-watch` is getting called over and over again on reload. But this is OK because it is just **replacing** the current `:on-change` listener, making this top level side-effect reloadable.
 
-Also, will notice that we have an top level call to `render!` at the end of the file.  This forces a re-render everytime the file is loaded.  This is helpful so that we will render app changes as we edit the file.
+Also, you will notice that we have an top level call to `render!` at the end of the file.  This forces a re-render every time the file is loaded.  This is helpful so that we will render app changes as we edit the file.
+
+Now this top level `render!` call will keep our application up to date as long as we are editing the `core.cljs` file, but it will fail to help us if we edit another.
 
 
 
