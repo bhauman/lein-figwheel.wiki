@@ -256,7 +256,7 @@ It is a common need to reinitialize an application in some way after some code h
 
 ##### `:recompile-dependents`
 
-The most correct but potentially slow solution is to use `:recompile-dependants true` in your build configuration as follows.
+The most correct but potentially slow solution is to use `:recompile-dependents true` in your build configuration as follows.
 
 In `project.clj`:
 ```clojure
