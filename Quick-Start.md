@@ -152,9 +152,21 @@ Let's create a simple program for demonstration purposes. This is going to be a 
 
 First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
 
-Now, you will need to restart figwheel to pick up the new dependency.
+You will need to restart figwheel to pick up the new dependency.
 
-Now edit your `src/hello_seymore/core.cljs` file:
+Add an place for us to mount our app in your `index.html`.
+
+```html
+<!DOCTYPE html>
+<html>
+  <head></head>
+  <body>
+    <div id="app"></div> <!-- add this line -->
+    <script src="main.js" type="text/javascript"></script>
+  </body>
+</html>
+```
+Now, edit your `src/hello_seymore/core.cljs` file:
 
 ```clojure
 (ns hello-seymore.core
