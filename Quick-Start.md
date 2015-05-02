@@ -277,7 +277,7 @@ In `project.clj`:
    })
 ```
 
-
+Restart figwheel to reload this new configuration.
 
 
 
