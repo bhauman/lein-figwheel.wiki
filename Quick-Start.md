@@ -209,9 +209,9 @@ Since figwheel is running, once you save this file you should see the applicatio
 
 Let's talk about the reloadability of this tiny React app.
 
-First, try the program out by clicking the **Thumbs up** link several times.  You will see Seymore's popularity increase. Popularity should really be measured by how many times people a willing to click a thumbs up eh?
+First, try the program out by clicking the **Thumbs up** link several times.  You will see Seymore's popularity increase. Popularity should really be measured by how many times people are willing to click a thumbs up eh?
 
-Now, if you change the source files by simply adding a blank line and saving it (something I actually do pretty often), the code will reload and you will see the popularity count go to zero.  This is because we are redefining the `app-state` atom on every code load.  This is not what we want. You can fix this by using `defonce` instead of `def` on `app-state` as follows:
+Now, if you change the source files by simply adding a blank line and saving it (something I actually do pretty often), the code will reload and you will see the popularity count go to zero. This is because we are redefining the `app-state` atom on every code load.  This is not what we want. You can fix this by using `defonce` instead of `def` on `app-state` as follows:
 
 ```clojure
 (defonce app-state (atom {:likes 0}))
@@ -219,9 +219,9 @@ Now, if you change the source files by simply adding a blank line and saving it 
 
 After you make this change you will see that the state of the program will persist through reloads.
 
-Something else to notice is a that the call to `add-watch` is getting called over and over again on reload. But this is OK because it is just **replacing** the current `:on-change` listener, making this top level side-effect reloadable.
+Something else to notice is that the call to `add-watch` is getting called over and over again on reload. But this is OK because it is just **replacing** the current `:on-change` listener, making this top level side-effect reloadable.
 
-Also, you will notice that we have an top level call to `render!` at the end of the file.  This forces a re-render every time the file is loaded.  This is helpful so that we will render app changes as we edit the file.
+Also, you will notice that we have a top level call to `render!` at the end of the file. This forces a re-render every time the file is loaded. This is helpful so that we will render app changes as we edit the file.
 
 Now this top level `render!` call will keep our application up to date as long as we are editing the `core.cljs` file, but it will fail to help us if we edit another.
 
