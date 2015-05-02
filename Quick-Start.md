@@ -181,14 +181,14 @@ Now, edit your `src/hello_seymore/core.cljs` file:
                         :onClick #(swap! data update-in [:likes] inc)}
                     "Thumbs up"]]]))
 
-(defn render []
+(defn render! []
   (.render js/React
            (like-seymore app-state)
            (.getElementById js/document "app")))
 
-(add-watch app-state :on-change (fn [_ _ _ _] (render)))
+(add-watch app-state :on-change (fn [_ _ _ _] (render!)))
 
-(render)
+(render!)
 ```
 
 
