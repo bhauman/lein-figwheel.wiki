@@ -148,7 +148,20 @@ $ tail -f figwheel_server.log
 
 ### Creating the amazing counter
 
-Lets create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) library to use React.js.
+Let's create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) library to use React.js.
+
+First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
+
+Now, you will need to restart figwheel to pick up the new dependency.
+
+Now edit your `src/hello_seymore/core.cljs` file:
+
+```clojure
+(ns hello-seymore.core
+  (:require [sablono :as sab])
+
+
+```
 
 ### Auto-reloading CSS
 
