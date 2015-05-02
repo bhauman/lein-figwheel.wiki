@@ -326,6 +326,10 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
              }]
    })
 ```
+
+Now restart figwheel you will see that your edits to `component.cljs` are displayed immediately again.
+
+
  
 
 
