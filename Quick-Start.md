@@ -327,16 +327,9 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
    })
 ```
 
-Now restart figwheel you will see that your edits to `component.cljs` are displayed immediately again.
+Now restart figwheel and reload your application in the browser (whenever you change a figwheel config setting in the project.clj you will need to do reload the browser).
 
-
- 
-
-
-
-
-
-
+Now your edits to `component.cljs` are displayed immediately again.
 
 ### Auto-reloading CSS
 
