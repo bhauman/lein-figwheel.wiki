@@ -353,7 +353,7 @@ First create a CSS file `css/style.css`.
 
 ```css
 body {
-  background-color: black;
+  background-color: yellow;
 }
 ```
 
@@ -368,12 +368,12 @@ Edit the `project.clj`
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
-              :figwheel true
+              :figwheel { :on-jsload "hello-seymore.core/render!" }
               :compiler {:main hello-seymore.core } 
              }]
    }
    :figwheel { ;; <-- add server level config here
-      :css-dirs ["css"]
+     :css-dirs ["css"]
    }
 )
 ```
@@ -401,7 +401,7 @@ body {
 }
 ```
 
-Your page in the browser should now be green and not black. Without reloading the page!
+Your page in the browser should now be green and not yellow. Without reloading the page!
 
 ### Opting out of autoreloading
 
