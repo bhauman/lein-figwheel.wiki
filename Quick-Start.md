@@ -254,7 +254,7 @@ There are three ways to fix this. I will explore these next.
 
 It is a common need to reinitialize an application in some way after some code has been reloaded. In the counter application we kind of cheated and placed a call to `render!` at the top level so that every time edited that `core.cljs` file render would get called and we would see the new changes. We will need something else to call `render!` when we are editing files other than `core.cljs`.
 
-The most complete but potentially slow solution is to use `:recompile-dependants true` in your build configuration as follows.
+The most correct but potentially slow solution is to use `:recompile-dependants true` in your build configuration as follows.
 
 In `project.clj`:
 ```clojure
