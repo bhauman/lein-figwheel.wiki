@@ -191,6 +191,11 @@ Now, edit your `src/hello_seymore/core.cljs` file:
 (render!)
 ```
 
+Let's talk about the reloadability of this program.
+
+First, try the program out by clicking the **Thumbs up** link several times.  You will see Seymore's popularity increase. Popularity should really be measured by how many times people a willing to click a thumbs up eh?
+
+Now, if you change the source files by simply adding a blank line and saving it (something I actually do pretty often).  
 
 
 ### Auto-reloading CSS
