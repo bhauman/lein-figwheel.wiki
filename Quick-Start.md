@@ -453,7 +453,3 @@ So now we have changed where the compiler is placing the compiled assets.  It's 
 Now you can restart figwheel.
 
 You can now find your application at `http://localhost:3449/index.html`
-
-### Taking advantage of Broadcast
-
-Figwheel can broadcast changes to all connected devices.
