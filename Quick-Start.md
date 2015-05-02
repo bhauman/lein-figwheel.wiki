@@ -149,12 +149,8 @@ As you can see, side-effects from print functions happen on every reload. This m
 > #### Pro-tip: tail the fighweel_server.log
 > When working with figwheel you should really have a separate terminal open to watch the
 > `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
-
-So open another terminal and type:
-
-```bash
-$ tail -f figwheel_server.log
-```
+>
+> So open another terminal and type: `$ tail -f figwheel_server.log`
 
 ### Creating the amazing counter
 
