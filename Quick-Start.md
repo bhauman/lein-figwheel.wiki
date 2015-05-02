@@ -287,9 +287,11 @@ Before continuing please remove `:recompile-dependents true` from the `project.c
 
 ##### `^:fighweel-always`
 
-Another approach to this problem of triggering a re-render is to force the `hello-seymore.core` namespace to get reloaded every time a '.cljs' file changes.  
+Another approach to this problem of triggering a re-render is to force the `hello-seymore.core` namespace to get reloaded every time a '.cljs' file changes.
 
-To do this just add `^:fighweel-always` in front of the `hello-seymore.core` in the `core.cljs` file as so:
+First edit `components.cljs` a couple times to verify that the changes are not loading.
+
+Then just add `^:fighweel-always` in front of the `hello-seymore.core` in the `core.cljs` file as so:
 
 ```clojure
 (ns ^:figwheel-always hello-seymore.core
@@ -297,6 +299,20 @@ To do this just add `^:fighweel-always` in front of the `hello-seymore.core` in 
             [hello-seymore.components :refer [like-seymore]]))
 ```
 
+Now if you place "dubious" where "quantified" was in `components.cljs` you will see the change appear in the running application.
+
+The downsides of using ^:figwheel-always is that the whole file is getting reloaded whenever another file gets changed and you may not want this behavior.
+
+Now remove `^:fighweel-always` and you will notice that the previous behavior returns and behavior changes to `components.cljs` do not get rendered immediately in the running app.
+
+##### `:on-jsload`
+
+Probably the best overall solution is to have a specific hook that gets called after new code has been reloaded.
+
+In this case we already have the `hello-seymore.core/render!` function so let's use that. You configure the `:on-jsload` hook in your `project.clj` as follows.
+
+
+ 
 
 
 
