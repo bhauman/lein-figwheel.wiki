@@ -450,7 +450,7 @@ Now you need to change your build config to output your compiled ClojureScript t
               :source-paths ["src"]
               :figwheel true
               :compiler {:main hello-seymore.core 
-                         ;; <--- add the following 
+                         ;; add the following 
                          :asset-path "cljs/out"
                          :output-to  "resources/public/cljs/main.js"
                          :output-dir "resources/public/cljs/out"} 
