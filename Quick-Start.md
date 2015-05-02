@@ -277,7 +277,26 @@ In `project.clj`:
    })
 ```
 
-Restart figwheel to reload this new configuration.
+Restart figwheel to reload this new configuration. Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
+
+What's happening here is that the ClojureScript compiler is recompiling the dependents and transitive dependents for the file that changed.  If you look in your developer tools console you will see several files being reloaded not just the file that changed.  This is useful for keeping everything up to date but as your application grows this can cause large recompiles and you will have to wait longer for your app to update.  This could also make you vulnerable to certain sections of code that were not written in a reloadable manner in a large project.
+
+So while `:recompile-dependents true` works it's important to understand its downsides.
+
+Before continuing please remove `:recompile-dependents true` from the `project.clj`.
+
+##### `^:fighweel-always`
+
+Another approach to this problem of triggering a re-render is to force the `hello-seymore.core` namespace to get reloaded every time a '.cljs' file changes.  
+
+To do this just add `^:fighweel-always` in front of the `hello-seymore.core` in the `core.cljs` file as so:
+
+```clojure
+(ns ^:figwheel-always hello-seymore.core
+  (:require [sablono.core :as sab]
+            [hello-seymore.components :refer [like-seymore]]))
+```
+
 
 
 
