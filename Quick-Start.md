@@ -211,6 +211,41 @@ Also, you will notice that we have an top level call to `render!` at the end of 
 
 Now this top level `render!` call will keep our application up to date as long as we are editing the `core.cljs` file, but it will fail to help us if we edit another.
 
+Remove the `like-seymore` function from the `core.cljs` file and add it to its own file `src/hello_symore/components.cljs`.
+
+New `core.cljs`:
+```clojure
+(ns hello-seymore.core
+  (:require [sablono.core :as sab]
+            [hello-seymore.components :refer [like-seymore]))
+
+(defonce app-state (atom { :likes 0 }))
+
+(defn render! []
+  (.render js/React
+           (like-seymore app-state)
+           (.getElementById js/document "app")))
+
+(add-watch app-state :on-change (fn [_ _ _ _] (render!)))
+
+(render!)
+```
+
+New `src/hello_seymore/components.cljs`:
+```clojure
+(ns hello-seymore.components
+  (:require [sablono.core :as sab]))
+
+(defn like-seymore [data]
+  (sab/html [:div
+             [:h1 "Seymore's quantified popularity: " (:likes @data)]
+             [:div [:a {:href "#"
+                        :onClick #(swap! data update-in [:likes] inc)}
+                    "Thumbs up"]]]))
+```
+
+
+
 
 
 
