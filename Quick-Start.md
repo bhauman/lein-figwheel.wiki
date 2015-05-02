@@ -276,6 +276,7 @@ In `project.clj`:
                  [sablono "0.3.4"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -328,6 +329,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
                  [sablono "0.3.4"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -361,6 +363,7 @@ Edit the `project.clj`
                  [org.clojure/clojurescript "0.0-3211"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -411,6 +414,7 @@ In this case your build config would look like this:
                  [org.clojure/clojurescript "0.0-3211"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -441,6 +445,7 @@ Now you need to change your build config to output your compiled ClojureScript t
                  [org.clojure/clojurescript "0.0-3211"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :clean-targets ^{:protect false} [:target-path "out" "resources/public/cljs] ;; Add "resources/public/css"
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -458,7 +463,7 @@ Now you need to change your build config to output your compiled ClojureScript t
 )
 ```
 
-So now we have changed where the compiler is placing the compiled assets.  It's very important to get `:asset-path` correct otherwise `main.js` will have code that doesn't point to your compiled assets and nothing will work.
+So now we have changed where the compiler is placing the compiled assets. It's very important to get `:asset-path` correct otherwise `main.js` will have code that doesn't point to your compiled assets and nothing will work. It is also important to add our new target path to the `:clean-targets`, otherwise `lein clean` won't work.
 
 Since we changed the location of `main.js`, we need to reflect that in `index.html`:
 
