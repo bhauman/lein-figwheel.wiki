@@ -244,6 +244,11 @@ New `src/hello_seymore/components.cljs`:
                     "Thumbs up"]]]))
 ```
 
+Now as long as figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will notice that you won't see the change reflected in the application running in the browser.
+
+
+
+
 
 
 
