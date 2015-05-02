@@ -38,6 +38,7 @@ Now you will need edit the `project.clj` as follows:
                  [org.clojure/clojurescript "0.0-3211"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -162,6 +163,10 @@ Let's create a simple program for demonstration purposes. This is going to be a 
 First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
 
 You will need to restart figwheel to pick up the new dependency.
+
+> #### Pro-tip
+> Whenever you add new dependencies and restart figwheel, also run `lein clean`. It will reduce the 
+> chances of working with old code
 
 Add an place for us to mount our app in your `index.html`.
 
