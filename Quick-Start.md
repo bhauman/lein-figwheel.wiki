@@ -463,6 +463,21 @@ Now you need to change your build config to output your compiled ClojureScript t
 ```
 
 So now we have changed where the compiler is placing the compiled assets.  It's very important to get `:asset-path` correct otherwise `main.js` will have code that doesn't point to your compiled assets and nothing will work.
+
+Since we changed the location of `main.js`, we need to reflect that in `index.html`:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <link href="css/style.css" rel="stylesheet" type="text/css"> 
+  </head>
+  <body>
+    <div id="app"></div>
+    <script src="cljs/main.js" type="text/javascript"></script> ;; <-- changed to "cljs/main.js"
+  </body>
+</html>
+```
  
 Now you can restart figwheel.
 
