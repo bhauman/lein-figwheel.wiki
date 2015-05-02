@@ -144,11 +144,11 @@ and save the file. You should now see `Hey Seymore! wts goin' on?` printed in th
 
 Congratulations!! You have set up figwheel and your code is getting loaded into the browser as you save it.
 
-> Please remember that you are responsible for writing reloadable code! :)
+As you can see, side-effects from print functions happen on every reload. This might not be desirable for all side-effects. Code that only triggers desired side-effects is called "reloadable code". We will discuss how to write such code later. Please remember that you are responsible for writing reloadable code! :)
 
-### Pro-tip: tail the fighweel_server.log
-
-When working with figwheel you should really have a separate terminal open to watch the `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
+> #### Pro-tip: tail the fighweel_server.log
+> When working with figwheel you should really have a separate terminal open to watch the
+> `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
 
 So open another terminal and type:
 
