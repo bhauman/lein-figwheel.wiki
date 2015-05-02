@@ -146,6 +146,10 @@ So open another terminal and type:
 $ tail -f figwheel_server.log
 ```
 
+### Creating the amazing counter
+
+Lets create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) library to use React.js.
+
 ### Auto-reloading CSS
 
 Figwheel will autoreload css as well. You will need to add some server level configuration to get this feature.
