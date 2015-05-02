@@ -42,7 +42,7 @@ Now you will need edit the `project.clj` as follows:
     :builds [{:id "dev"
               :source-paths ["src"]
               :figwheel true
-              :compiler {:main hello-seymore.core } 
+              :compiler {:main hello-seymore.core} 
              }]
    })
 ```
@@ -112,10 +112,19 @@ Change back to the terminal where figwheel is starting and when it finishes you 
 Go ahead and type some ClojureScript at the REPL prompt:
 ```clojure
 => (+ 1 2 3)
-3 
+6
 ```
 
-If you get `3` as a response then you have successfully set up figwheel!!
+If you get `3` as a response then you have successfully set up figwheel!!!
+
+You can also see that the REPL is connected to the browser:
+
+```clojure
+=> (js/alert "Am I connected to Figwheel?")
+nil
+```
+
+You should see the alert in the browser window. Only after you click on "Ok" there, will the REPL return `nil`.
 
 Also, go ahead and open up the browser's dev tools so you can see the messages from figwheel. You should see something like this:
 
