@@ -146,7 +146,7 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 As you can see, side-effects from print functions happen on every reload. This might not be desirable for all side-effects. Code that only triggers desired side-effects is called "reloadable code". We will discuss how to write such code later. Please remember that you are responsible for writing reloadable code! :)
 
-> #### Pro-tip: tail the fighweel_server.log
+> ##### Pro-tip: tail the fighweel_server.log
 > When working with figwheel you should really have a separate terminal open to watch the
 > `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
 >
@@ -160,7 +160,7 @@ First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
 
 You will need to restart figwheel to pick up the new dependency.
 
-> #### Pro-tip
+> ##### Pro-tip: use `lein clean`
 > Whenever you add new dependencies and restart figwheel, also run `lein clean`. It will reduce the 
 > chances of working with old code
 
@@ -483,3 +483,24 @@ Since we changed the location of `main.js`, we need to reflect that in `index.ht
 Now you can restart figwheel.
 
 You can now find your application at `http://localhost:3449/index.html`
+
+### Using the REPL
+
+Since all code evaluated in the REPL actually runs on the browser, we have some powerful tools at our disposal. For example, we can take our `app-state` to places our UI interface can't easily reach to test for edge cases. Imagine that there might be a problem when the counter displays a 5 digit number after a number of things happened. Would you do those things and then click 10000 times on "Thumbs up"?
+
+Start the REPL and go to the `hello-seymore.core` namespace
+
+> ##### Pro-tip: use rlwrap
+> You'll get a much better REPL experience if you install [rlwrap](https://github.com/hanslub42/rlwrap) and run `rlwrap lein figwheel`
+
+```clojure
+> (in-ns 'hello-seymore.core)
+nil
+```
+
+Then change `app-state` to whatever number you want to test and check it on the browser:
+
+```clojure
+> (reset! app-state {:likes 10000})
+{:likes 10000}
+```
