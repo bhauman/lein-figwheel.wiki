@@ -315,7 +315,7 @@ Then just add `^:fighweel-always` in front of the `hello-seymore.core` in the `c
 
 Now if you place "dubious" where "quantified" was in `components.cljs` you will see the change appear in the running application.
 
-The downsides of using ^:figwheel-always is that the whole file is getting reloaded whenever another file gets changed and you may not want this behavior.
+The downsides of using `^:figwheel-always` is that the whole file is getting reloaded whenever another file gets changed and you may not want this behavior.
 
 Now remove `^:fighweel-always` and you will notice that the previous behavior returns and behavior changes to `components.cljs` do not get rendered immediately in the running app.
 
@@ -323,7 +323,7 @@ Now remove `^:fighweel-always` and you will notice that the previous behavior re
 
 Probably the best overall solution is to have a specific hook that gets called after new code has been reloaded.
 
-In this case we already have the `hello-seymore.core/render!` function so let's use that. You configure the `:on-jsload` hook in your `project.clj` as follows.
+In this case we already have the `hello-seymore.core/render!` function so let's use that. You configure the `:on-jsload` hook in your `project.clj` as follows:
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
