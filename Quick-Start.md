@@ -227,11 +227,11 @@ Now this top level `render!` call will keep our application up to date as long a
 
 Remove the `like-seymore` function from the `core.cljs` file and add it to its own file `src/hello_symore/components.cljs`.
 
-New `core.cljs`:
+Updated `core.cljs`:
 ```clojure
 (ns hello-seymore.core
   (:require [sablono.core :as sab]
-            [hello-seymore.components :refer [like-seymore]))
+            [hello-seymore.components :refer [like-seymore]]))
 
 (defonce app-state (atom { :likes 0 }))
 
@@ -258,7 +258,7 @@ New `src/hello_seymore/components.cljs`:
                     "Thumbs up"]]]))
 ```
 
-Now as long as figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will notice that you won't see the change reflected in the application running in the browser.
+As long as figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will notice that you won't see the change reflected in the application running in the browser.
 
 The reason we didn't see the change reflected in the running app is because we need to have the `render!` function get called again.
 
@@ -268,7 +268,7 @@ There are three ways to fix this. I will explore these next.
 
 It is a common need to reinitialize an application in some way after some code has been reloaded. In the counter application we kind of cheated and placed a call to `render!` at the top level so that every time edited that `core.cljs` file render would get called and we would see the new changes. We will need something else to call `render!` when we are editing files other than `core.cljs`.
 
-##### `:recompile-dependents`
+##### First option: `:recompile-dependents`
 
 The most correct but potentially slow solution is to use `:recompile-dependents true` in your build configuration as follows.
 
@@ -299,7 +299,7 @@ So while `:recompile-dependents true` works it's important to understand its dow
 
 Before continuing please remove `:recompile-dependents true` from the `project.clj`.
 
-##### `^:fighweel-always`
+##### Second option: `^:fighweel-always`
 
 Another approach to this problem of triggering a re-render is to force the `hello-seymore.core` namespace to get reloaded every time a '.cljs' file changes.
 
@@ -319,7 +319,7 @@ The downsides of using ^:figwheel-always is that the whole file is getting reloa
 
 Now remove `^:fighweel-always` and you will notice that the previous behavior returns and behavior changes to `components.cljs` do not get rendered immediately in the running app.
 
-##### `:on-jsload`
+##### Third option: `:on-jsload`
 
 Probably the best overall solution is to have a specific hook that gets called after new code has been reloaded.
 
