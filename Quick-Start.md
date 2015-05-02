@@ -115,7 +115,7 @@ Go ahead and type some ClojureScript at the REPL prompt:
 6
 ```
 
-If you get `3` as a response then you have successfully set up figwheel!!!
+If you get `6` as a response then you have successfully set up figwheel!!!
 
 You can also see that the REPL is connected to the browser:
 
