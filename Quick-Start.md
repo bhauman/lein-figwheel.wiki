@@ -256,7 +256,24 @@ It is a common need to reinitialize an application in some way after some code h
 
 The most complete but potentially slow solution is to use `:recompile-dependants true` in your build configuration as follows.
 
-
+In `project.clj`:
+```clojure
+(defproject hello-seymore "0.1.0-SNAPSHOT"
+  :dependencies [[org.clojure/clojure "1.6.0"]
+                 [org.clojure/clojurescript "0.0-3211"]
+                 [sablono "0.3.4"]]
+  :plugins [[lein-cljsbuild "1.0.5"]
+            [lein-figwheel "0.3.0-SNAPSHOT"]]
+  :cljsbuild {
+    :builds [{:id "dev"
+              :source-paths ["src"]
+              :figwheel true
+              :compiler {:main hello-seymore.core
+                         :recompile-dependants true ;<-- add this
+                         } 
+             }]
+   })
+```
 
 
 
