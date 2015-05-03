@@ -39,7 +39,7 @@ Now you will need edit the `project.clj` as follows:
   :dependencies [[org.clojure/clojure "1.6.0"]
                  [org.clojure/clojurescript "0.0-3211"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.0-SNAPSHOT"]]
+            [lein-figwheel "0.3.0"]]
   :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
