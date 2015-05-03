@@ -88,7 +88,7 @@ document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwh
 
 The last line of `main.js` loads the code that will connect to the Figwheel server. This is what will enable Figwheel to communicate with the running application.
 
-Now of course if you want to run your program you will have to have an HTML file and load it in a browser.
+In order to run the program, we will need an HTML file to load the compiled program into in the browser.
 
 Edit the `index.html` file to look like this:
 
