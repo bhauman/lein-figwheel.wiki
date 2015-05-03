@@ -129,7 +129,7 @@ nil
 
 You should see the alert in the browser window. Only after you click on "Ok" there, will the REPL return `nil`.
 
-Also, go ahead and open up the browser's dev tools so you can see the messages from figwheel. You should see something like this:
+Also, go ahead and open up the browser's dev tools so you can see the messages from figwheel. You should see something like this (in Chrome):
 
 ![figwheel messages in the console](http://rigsomelight.com/assets/images/figwheel-starting-output.png)
 
