@@ -496,7 +496,8 @@ Start the REPL and go to the `hello-seymore.core` namespace
 
 > ##### Pro-tip: use rlwrap
 > You'll get a much better REPL experience if you install [rlwrap](https://github.com/hanslub42/rlwrap) and run `rlwrap lein figwheel`
-
+>
+> you can install `rlwrap` on OSX with `brew install rlwrap`
 ```clojure
 > (in-ns 'hello-seymore.core)
 nil
@@ -508,3 +509,5 @@ Then change `app-state` to whatever number you want to test and check it on the 
 > (reset! app-state {:likes 10000})
 {:likes 10000}
 ```
+
+#### More to come ...
