@@ -290,7 +290,7 @@ In `project.clj`:
    })
 ```
 
-Restart the autobuild in the REPL by typing `(restart-autobuild)` at the REPL prompt. This will reload this new configuration without having to restart the `lein figwheel` process. 
+Reset the autobuilder in the REPL by typing `(reset-autobuild)` at the REPL prompt. This will reload this new configuration without having to restart the `lein figwheel` process. 
 
 Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
 
@@ -298,7 +298,7 @@ What's happening here is that the ClojureScript compiler is recompiling the depe
 
 So while `:recompile-dependents true` works it's important to understand its downsides.
 
-Before continuing please remove `:recompile-dependents true` from the `project.clj`.
+Before continuing please remove `:recompile-dependents true` from the `project.clj` and type `(reset-autobuild)` at the REPL prompt again to reload the build configuration.
 
 ##### Second option: `^:figwheel-always`
 
@@ -343,7 +343,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
    })
 ```
 
-Now restart Figwheel and reload your application in the browser (whenever you change a Figwheel config setting in the project.clj you will need to do reload the browser).
+Now reload the configuration by typing `(reset-autobuild)` at the REPL prompt again, and reload your application in the browser (whenever you change a Figwheel config setting in the project.clj you will need to do reload the browser).
 
 Now your edits to `component.cljs` are displayed immediately again.
 
