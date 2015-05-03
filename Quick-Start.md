@@ -1,6 +1,8 @@
 **This under edit and is being targeted to the next release of figwheel 0.3.0**
 
-This is a quick introduction to Figwheel. It is intended to provide the reader with enough information to use figwheel productively. Its aim is empowerment, not bewilderment.
+This is a quick introduction to Figwheel. It is intended to provide the reader with enough information to use Figwheel productively. 
+
+The aim of this document is empowerment, not bewilderment.
 
 This **Quick Start** fills the same role as the ClojureScript [Quick Start](https://github.com/clojure/clojurescript/wiki/Quick-Start). Please see that Quick Start for a solid introduction to how to use the ClojureScript compiler.
 
