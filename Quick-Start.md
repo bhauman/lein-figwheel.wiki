@@ -74,7 +74,7 @@ src
 target
 ```
 
-So some new files have been created. The `main.js` file and the `out` directory contain your compiled ClojureScript code.
+Some new files have been created. The `main.js` file and the `out` directory contain your compiled ClojureScript code.
 
 If you look at the contents of `main.js` you will see:
 
@@ -86,7 +86,7 @@ document.write('<script>if (typeof goog != "undefined") { goog.require("hello_se
 document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwheel.connect\"); }</script>");
 ```
 
-The last line of `main.js` loads the code that will be connecting back to the figwheel server. This is what will enable figwheel to communicate with your running application.
+The last line of `main.js` loads the code that will connect to the Figwheel server. This is what will enable Figwheel to communicate with the running application.
 
 Now of course if you want to run your program you will have to have an HTML file and load it in a browser.
 
