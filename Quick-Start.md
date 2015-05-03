@@ -156,7 +156,7 @@ As you can see, side-effects from print functions happen on every reload. This m
 
 ### Creating the amazing counter
 
-Let's create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) library to use React.js.
+Let's create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) ClojureScript interface to React.js.
 
 First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
 
