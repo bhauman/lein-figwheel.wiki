@@ -498,6 +498,7 @@ Start the REPL and go to the `hello-seymore.core` namespace
 > You'll get a much better REPL experience if you install [rlwrap](https://github.com/hanslub42/rlwrap) and run `rlwrap lein figwheel`
 >
 > you can install `rlwrap` on OSX with `brew install rlwrap`
+
 ```clojure
 > (in-ns 'hello-seymore.core)
 nil
