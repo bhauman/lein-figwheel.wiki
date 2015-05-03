@@ -50,7 +50,7 @@ Now you will need edit the `project.clj` as follows:
    })
 ```
 
-At this point make sure you are in the project root directory `hello_seymore` and run figwheel as follows:
+At this point make sure you are in the project root directory `hello_seymore` and run Figwheel as follows:
 
 ```
 lein figwheel
@@ -58,9 +58,9 @@ lein figwheel
 
 You should see a bunch of clojure libraries get downloaded and installed into your local maven repository (which happens to be in `~/.m2` on my Mac).
 
-After that figwheel will start up, compile your `hello-seymore.core` library and try to start a repl, BUT THE REPL WILL NOT START. Sorry for the caps, but this behavior is expected.
+After that Figwheel will start up, compile your `hello-seymore.core` library and try to start a repl, BUT THE REPL WILL NOT START. Sorry for the caps, but this behavior is expected.
 
-Type **Ctrl-C** to quit the figwheel process.
+Type **Ctrl-C** to quit the Figwheel process.
 
 If you list your project directory you should see this:
 ```
@@ -102,7 +102,7 @@ Edit the `index.html` file to look like this:
 </html>
 ```
 
-Now run figwheel again:
+Now run Figwheel again:
 
 ```
 $ lein figwheel
@@ -110,7 +110,7 @@ $ lein figwheel
 
 and load the `index.html` in the browser **from the filesystem**. The location bar in your browser should have a `file://<...>/hello_seymore/index.html` url in it.
 
-Change back to the terminal where figwheel is starting and **when it finishes** you should see a REPL prompt.  
+Change back to the terminal where Figwheel is starting and **when it finishes** you should see a REPL prompt.  
 
 Go ahead and type some ClojureScript at the REPL prompt:
 ```clojure
@@ -118,7 +118,7 @@ Go ahead and type some ClojureScript at the REPL prompt:
 6
 ```
 
-If you get `6` as a response then you have successfully set up figwheel!!!
+If you get `6` as a response then you have successfully set up Figwheel!!!
 
 You can also see that the REPL is connected to the browser:
 
@@ -129,9 +129,9 @@ nil
 
 You should see the alert in the browser window. Only after you click on "Ok" there, will the REPL return `nil`.
 
-Also, go ahead and open up the browser's dev tools so you can see the messages from figwheel. You should see something like this (in Chrome):
+Also, go ahead and open up the browser's dev tools so you can see the messages from Figwheel. You should see something like this (in Chrome):
 
-![figwheel messages in the console](http://rigsomelight.com/assets/images/figwheel-starting-output.png)
+![Figwheel messages in the console](http://rigsomelight.com/assets/images/figwheel-starting-output.png)
 
 Now go back to your `src/hello_seymore/core.cljs` file and change the line that looks like:
 
@@ -144,12 +144,12 @@ to
 ```
 and save the file. You should now see `Hey Seymore! wts goin' on?` printed in the dev console of your browser.
 
-Congratulations!! You have set up figwheel and your code is getting loaded into the browser as you save it.
+Congratulations!! You have set up Figwheel and your code is getting loaded into the browser as you save it.
 
 As you can see, side-effects from print functions happen on every reload. This might not be desirable for all side-effects. Code that only triggers desired side-effects is called "reloadable code". We will discuss how to write such code later. Please remember that you are responsible for writing reloadable code! :)
 
 > ##### Pro-tip: tail the figwheel_server.log
-> When working with figwheel you should really have a separate terminal open to watch the
+> When working with Figwheel you should really have a separate terminal open to watch the
 > `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
 >
 > So open another terminal and type: `$ tail -f figwheel_server.log`
@@ -160,10 +160,10 @@ Let's create a simple program for demonstration purposes. This is going to be a 
 
 First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
 
-You will need to restart figwheel to pick up the new dependency.
+You will need to restart Figwheel to pick up the new dependency.
 
 > ##### Pro-tip: use `lein clean`
-> Whenever you add new dependencies and restart figwheel, also run `lein clean`. It will reduce the 
+> Whenever you add new dependencies and restart Figwheel, also run `lein clean`. It will reduce the 
 > chances of working with old code
 
 Add an place for us to mount our app in your `index.html`.
@@ -203,7 +203,7 @@ Now, edit your `src/hello_seymore/core.cljs` file:
 (render!)
 ```
 
-Since figwheel is running, once you save this file you should see the application running in the browser.
+Since Figwheel is running, once you save this file you should see the application running in the browser.
 
 Let's talk about the reloadability of this tiny React app.
 
