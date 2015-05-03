@@ -8,7 +8,7 @@ This **Quick Start** fills the same role as the ClojureScript [Quick Start](http
 
 ### Install Leiningen
 
-To use this tutorial you need to have [leiningen](http://leiningen.org/) installed on your machine. Please visit the [leiningen home page](http://leiningen.org/) to learn how to get lein running.
+[Leiningen](http://leiningen.org/) is a terrific build tool Clojure.  To use this tutorial you need to have [leiningen](http://leiningen.org/) installed on your machine. Please visit the [leiningen home page](http://leiningen.org/) to learn how to get lein running.
 
 ### The minimal setup
 
