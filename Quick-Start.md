@@ -108,7 +108,7 @@ Now run figwheel again:
 $ lein figwheel
 ```
 
-and load the `index.html` in the browser **from the filesystem**. So the location bar in your browser should have a `file://<...>/hello_seymore/index.html` url in it.
+and load the `index.html` in the browser **from the filesystem**. The location bar in your browser should have a `file://<...>/hello_seymore/index.html` url in it.
 
 Change back to the terminal where figwheel is starting and when it finishes you should see a REPL prompt.  
 
