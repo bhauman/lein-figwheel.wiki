@@ -86,9 +86,9 @@ document.write('<script>if (typeof goog != "undefined") { goog.require("hello_se
 document.write("<script>if (typeof goog != \"undefined\") { goog.require(\"figwheel.connect\"); }</script>");
 ```
 
-The last line of `main.js` loads the code that will connect to the Figwheel server. This is what will enable Figwheel to communicate with the running application.
+The last line of `main.js` loads the code that will connect to the Figwheel server. This is what enables the Figwheel server to communicate with the application, which is running in the browser.
 
-In order to run the program, we will need an HTML file to load the compiled program into in the browser.
+In order to run the **hello Seymore** program, we will need an HTML file to load the compiled program into in the browser.
 
 Edit the `index.html` file to look like this:
 
