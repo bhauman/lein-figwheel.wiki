@@ -290,7 +290,9 @@ In `project.clj`:
    })
 ```
 
-Restart Figwheel to reload this new configuration. Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
+Restart the autobuild in the REPL by typing `(restart-autobuild)` at the REPL prompt. This will reload this new configuration without having to restart the `lein figwheel` process. 
+
+Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
 
 What's happening here is that the ClojureScript compiler is recompiling the dependents and transitive dependents for the file that changed.  If you look in your developer tools console you will see several files being reloaded not just the file that changed.  This is useful for keeping everything up to date but as your application grows this can cause large recompiles and you will have to wait longer for your app to update.  This could also make you vulnerable to certain sections of code that were not written in a reloadable manner in a large project.
 
