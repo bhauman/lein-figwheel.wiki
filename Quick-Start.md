@@ -148,7 +148,7 @@ Congratulations!! You have set up figwheel and your code is getting loaded into 
 
 As you can see, side-effects from print functions happen on every reload. This might not be desirable for all side-effects. Code that only triggers desired side-effects is called "reloadable code". We will discuss how to write such code later. Please remember that you are responsible for writing reloadable code! :)
 
-> ##### Pro-tip: tail the fighweel_server.log
+> ##### Pro-tip: tail the figwheel_server.log
 > When working with figwheel you should really have a separate terminal open to watch the
 > `figwheel_server.log`. This can be immensely helpful when things aren't working correctly.
 >
@@ -298,13 +298,13 @@ So while `:recompile-dependents true` works it's important to understand its dow
 
 Before continuing please remove `:recompile-dependents true` from the `project.clj`.
 
-##### Second option: `^:fighweel-always`
+##### Second option: `^:figwheel-always`
 
 Another approach to this problem of triggering a re-render is to force the `hello-seymore.core` namespace to get reloaded every time a '.cljs' file changes.
 
 First edit `components.cljs` a couple times to verify that the changes are not loading.
 
-Then just add `^:fighweel-always` in front of the `hello-seymore.core` in the `core.cljs` file as so:
+Then just add `^:figwheel-always` in front of the `hello-seymore.core` in the `core.cljs` file as so:
 
 ```clojure
 (ns ^:figwheel-always hello-seymore.core
@@ -316,7 +316,7 @@ Now if you place "dubious" where "quantified" was in `components.cljs` you will 
 
 The downsides of using `^:figwheel-always` is that the whole file is getting reloaded whenever another file gets changed and you may not want this behavior.
 
-Now remove `^:fighweel-always` and you will notice that the previous behavior returns and behavior changes to `components.cljs` do not get rendered immediately in the running app.
+Now remove `^:figwheel-always` and you will notice that the previous behavior returns and behavior changes to `components.cljs` do not get rendered immediately in the running app.
 
 ##### Third option: `:on-jsload`
 
