@@ -256,7 +256,7 @@ New `src/hello_seymore/components.cljs`:
                     "Thumbs up"]]]))
 ```
 
-As long as figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will notice that you won't see the change reflected in the application running in the browser.
+As long as Figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will notice that you won't see the change reflected in the application running in the browser.
 
 The reason we didn't see the change reflected in the running app is because we need to have the `render!` function get called again.
 
@@ -290,7 +290,7 @@ In `project.clj`:
    })
 ```
 
-Restart figwheel to reload this new configuration. Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
+Restart Figwheel to reload this new configuration. Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
 
 What's happening here is that the ClojureScript compiler is recompiling the dependents and transitive dependents for the file that changed.  If you look in your developer tools console you will see several files being reloaded not just the file that changed.  This is useful for keeping everything up to date but as your application grows this can cause large recompiles and you will have to wait longer for your app to update.  This could also make you vulnerable to certain sections of code that were not written in a reloadable manner in a large project.
 
@@ -341,7 +341,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
    })
 ```
 
-Now restart figwheel and reload your application in the browser (whenever you change a figwheel config setting in the project.clj you will need to do reload the browser).
+Now restart Figwheel and reload your application in the browser (whenever you change a Figwheel config setting in the project.clj you will need to do reload the browser).
 
 Now your edits to `component.cljs` are displayed immediately again.
 
@@ -394,7 +394,7 @@ And of course don't forget to add a link to your css in the `index.html`:
 </html>
 ```
 
-Now restart figwheel and edit the `style.css`:
+Now restart Figwheel and edit the `style.css`:
 
 ```css
 body {
@@ -406,7 +406,7 @@ Your page in the browser should now be green and not yellow. Without reloading t
 
 ### Opting out of autoreloading
 
-You may not want to have your code auto-reloaded but still want to benefit from figwheel's auto-building and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
+You may not want to have your code auto-reloaded but still want to benefit from Figwheel's auto-building and its REPL.  All you have to do is add `:autoload false` to the `:figwheel` entry in your build config. 
 
 In this case your build config would look like this:
 
@@ -426,7 +426,7 @@ In this case your build config would look like this:
    })
 ```
 
-### Serving assets with figwheel's built-in webserver.
+### Serving assets with Figwheel's built-in webserver.
 
 It is recommended that if you start needing a server to serve your ClojureScript assets that you just bite the bullet and write your own. But for convenience Figwheel has a built-in webserver. In order to use it you will have to place your assets in `resources/public`.
 
@@ -482,7 +482,7 @@ Since we changed the location of `main.js`, we need to reflect that in `index.ht
 </html>
 ```
  
-Now you can restart figwheel.
+Now you can restart Figwheel.
 
 You can now find your application at `http://localhost:3449/index.html`
 
