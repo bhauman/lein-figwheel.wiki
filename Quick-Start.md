@@ -166,7 +166,7 @@ You will need to restart Figwheel to pick up the new dependency.
 > Whenever you add new dependencies and restart Figwheel, also run `lein clean`. It will reduce the 
 > chances of working with old code
 
-Add an place for us to mount our app in your `index.html`.
+Add a place for us to mount our app in your `index.html`.
 
 ```html
 <!DOCTYPE html>
