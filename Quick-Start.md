@@ -462,7 +462,7 @@ Now you need to change your build config to output your compiled ClojureScript t
              }]
    }
    :figwheel {
-      :css-dirs ["css"]
+      :css-dirs ["resources/public/css"]
    }
 )
 ```
