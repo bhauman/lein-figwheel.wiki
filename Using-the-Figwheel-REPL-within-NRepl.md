@@ -3,7 +3,6 @@
 #### The nREPL CLJS landscape is in flux right now, so your mileage may vary
 
 ### Config
-To enable an nREPL connection to the running Figwheel system:
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
@@ -15,6 +14,8 @@ Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 Adding the `:nrepl-port` to the config will cause figwheel to start an 
 nREPL server into the running Figwheel process. This nREPL server has Cider 
 and Piggieback middleware included.
+
+Then run `lein figwheel` to start the nrepl server.
 
 ### Connect to nREPL
 
