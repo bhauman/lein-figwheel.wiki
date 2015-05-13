@@ -513,7 +513,7 @@ Then change `app-state` to whatever number you want to test and check it on the 
 
 ### Run your sever and figwheel in parallel
 
-Let's say you want to serve your app from your own development server so it can make XHR requests. You start your server in one terminal, you start figwheel on another, and then browse to your server's url hoping for the best. When your app loads and client-side-figwheel is initiated it will fail to find the reload websocket! It will look for it at "ws://your-server-url/figwheel-ws" and fail miserably. You need to tell the client-side configuration that it should look for the reload-websocket in figwheel's server. To do this, add the `:websocket-url` options to your client side configuration:
+Let's say you want to serve your app from your own development server so it can make XHR requests. You start your server in one terminal, you start figwheel on another, and then browse to your server's url hoping for the best. When your app loads and client-side-figwheel is initiated it will fail to find the reload websocket! It will look for it at `"ws://your-server-url/figwheel-ws"` and fail miserably. You need to tell the client-side configuration that it should look for the reload-websocket in figwheel's server. To do this, add the `:websocket-url` options to your client side configuration:
 
 ```clj
   :cljsbuild {
