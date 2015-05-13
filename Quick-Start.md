@@ -520,7 +520,8 @@ Let's say you want to serve your app from your own development server so it can 
     :builds [{:id "dev"
               :source-paths ["src"]
 
-              :figwheel {:websocket-url "ws://localhost:3449/figwheel-ws"} ;; <= Add this
+              ;; Add the following
+              :figwheel {:websocket-url "ws://localhost:3449/figwheel-ws"} 
 
               :compiler {:main hello-seymore.core 
                          :asset-path "cljs/out"
