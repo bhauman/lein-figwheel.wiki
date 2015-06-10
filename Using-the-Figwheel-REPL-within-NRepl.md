@@ -1,4 +1,4 @@
-# Using the Figwheel REPL within Nrepl
+# Using the Figwheel REPL within nREPL
 
 #### The nREPL CLJS landscape is in flux right now, so your mileage may vary
 
