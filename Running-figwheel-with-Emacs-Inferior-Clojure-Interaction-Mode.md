@@ -7,7 +7,7 @@ Create a `script/repl.clj` with the following contents:
 (start-figwheel! {:all-builds (figwheel-sidecar.repl/get-project-cljs-builds)})
 (cljs-repl)
 ```
-*note: leiningen profile merging wont occur with `figwheel-sidecar.repl/get-project-cljs-builds`*
+*note: leiningen profile merging won't occur with `figwheel-sidecar.repl/get-project-cljs-builds`*
 
 Edit your `.emacs` or `init.el` and add a function like the following if you are using the JAR in your current directory:
 
