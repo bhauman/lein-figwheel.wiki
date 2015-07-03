@@ -45,7 +45,7 @@ Your `:dependencies` and `:plugins` should look like the following:
 
 ### Create a `script/repl.clj` file
 
-Create a `script/repl.clj` file, its contents should look like the
+Create a `script/repl.clj` file, it's contents should look like the
 following:
 
 ```clj
