@@ -24,7 +24,7 @@ running `lein new figwheel figwheel-test` in your terminal.
 This will create a figwheel project called `figwheel-test` based
 on the `figwheel` template.
 
-`cd` into your projects newly created dir and in the
+`cd` into your project's newly created dir and in the
 `project.clj` remove `lein-figwheel` from `:plugins`. Change
 your `:dependencies` to include `figwheel` and `figwheel-sidecar`:
 
