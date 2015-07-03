@@ -14,7 +14,7 @@ REPL going in Intellij: (see full details below)
 
 * Create a figwheel project and tweak your `project.clj`
 * Create a `script/repl.clj` file
-* Create a `clojure.main` "run configuration" in Intellij / Cursive
+* Create a `clojure.main` Cursive REPL Configuration
 
 ### Create figwheel project and tweak your `project.clj`
 
@@ -54,7 +54,7 @@ following:
 (cljs-repl)
 ```
 
-### Create a `clojure.main` "run configuration" in Intellij / Cursive
+### Create a `clojure.main` Cursive REPL Configuration
 
 * Click Run->Edit configurations. 
 * Click the `+` button at the top left and choose "Clojure REPL"
