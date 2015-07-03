@@ -56,16 +56,16 @@ following:
 
 ### Create a `clojure.main` Cursive REPL Configuration
 
-* Click Run->Edit configurations. 
-* Click the `+` button at the top left and choose "Clojure REPL"
-* Enter a name in the name field (e.g. "REPL")
-* Choose the radio button "Use clojure.main in normal JVM process"
-* In the `Parameters` field put `script/repl.clj`
-* Click the OK button to save your REPL config.
+* Click **Run->Edit** configurations. 
+* Click the `+` button at the top left and choose **Clojure REPL**
+* Enter a name in the **Name** field (e.g. "REPL")
+* Choose the radio button **Use clojure.main in normal JVM process**
+* In the **Parameters** field put `script/repl.clj`
+* Click the **OK** button to save your REPL config.
 
 ### Connect!
 
-In Intellij make sure your remote REPL config is selected and click
+In Intellij make sure your REPL config is selected and click
 the green "play" button to start your REPL.
 
 You should see the following if everything is working correctly:
