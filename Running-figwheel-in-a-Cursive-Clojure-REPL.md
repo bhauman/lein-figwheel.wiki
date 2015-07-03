@@ -53,7 +53,7 @@ following:
 (start-figwheel! {:all-builds (figwheel-sidecar.repl/get-project-cljs-builds)})
 (cljs-repl)
 ```
-*note: leiningen profile merging wont occur with `figwheel-sidecar.repl/get-project-cljs-builds`*
+*note: leiningen profile merging won't occur with `figwheel-sidecar.repl/get-project-cljs-builds`*
 
 ### Create a `clojure.main` Cursive REPL Configuration
 
