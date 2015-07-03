@@ -1,74 +1,77 @@
-> **Warning!** *The ClojureScript REPL landscape is changing rapidly, so your mileage may vary.*
+This has been tested with the following versions (but may work with
+other versions as well):
 
-This has been tested with the following versions (but may work with other versions as well): 
-
-* ```figwheel "0.2.9"```
-* ```figwheel-sidecar "0.2.9"```
-* ```lein-figwheel "0.2.9"```
-* ```cursive clojure 0.1.54```
-* ```clojure 1.7.0-beta2```
-* ```clojurescript 0.0-3211```
+* `figwheel "0.3.6"`
+* `figwheel-sidecar "0.3.6"`
+* `cursive clojure 0.1.56`
+* `clojure 1.7.0`
+* `clojurescript 0.0-3308`
 
 ### Overview
 
-These are the steps you need to take to get a ClojureScript figwheel repl going in Intellij: (see full details below)
+These are the steps you need to take to get a ClojureScript figwheel
+repl going in Intellij: (see full details below)
 
-* Launch figwheel from a terminal
-* Create a remote nrepl "run configuration" in Intellij / Cursive
-* Connect to the remote nrepl server from a Cursive repl
-* Start a figwheel Clojurescript repl on top of the Clojure repl
+* Create a figwheel project and tweak your `project.clj`
+* Create a `script/repl.clj` file
+* Create a `clojure.main` "run configuration" in Intellij / Cursive
 
-### Launch a figwheel repl
+### Create figwheel project and tweak your `project.clj`
 
-Create a new ClojureScript project based on the figwheel template by running ```lein new figwheel figwheel-test``` in your terminal.
+Create a new ClojureScript project based on the figwheel template by
+running `lein new figwheel figwheel-test` in your terminal.
 
-This will create a figwheel project called ```figwheel-test``` based on the ```figwheel``` template.
+This will create a figwheel project called `figwheel-test` based
+on the `figwheel` template.
 
-```cd``` into your projects newly created dir and in the ```project.clj``` file, uncomment the line ```:nrepl-port 7888``` (the line is in the ```:figwheel``` section).
+`cd` into your projects newly created dir and in the
+`project.clj` remove `lein-figwheel` from `:plugins`. Change
+your `:dependencies` to include `figwheel` and `figwheel-sidecar`:
 
-Next, start figwheel from the terminal with: 
-```lein figwheel```
+Your `:dependencies` and `:plugins` should look like the following:
 
-Make sure that your ClojureScript app can connect to your figwheel server process by pointing your browser to:
-```http://localhost:3449``` (substitute ```3449``` for whatever port your app is running on. ```3449``` is the default figwheel development server port).
+```clj
+(defproject hello-world "0.1.0-SNAPSHOT"
+  ...
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]
+                 [org.clojure/core.async "0.1.346.0-17112a-alpha"]
+                 [figwheel "0.3.6"]
+                 [figwheel-sidecar "0.3.6"]]
 
-### In Intellij / Cursive, create a "Remote REPL" run configuration
-
-* Click Run->Edit configurations. 
-* Click the ```+``` button at the top left and choose "Clojure REPL -> Remote"
-* Enter a name in the name field (e.g. "Remote Figwheel repl")
-* Choose the radio button "Connect to Server"
-* In the ```host``` field put ```localhost```
-* In the ```port``` field put ```7888``` (or whatever ```:nrepl-port``` you chose in your ```project.clj``` file)
-* Click the OK button to save your repl config.
-
-### Connect to the remote nRepl Server
-
-In Intellij make sure your remote repl config is selected and click the green "play" button to start your remote repl.
-
-If everything is configured properly, you should see something similar to the following in the repl window:
+  :plugins [[lein-cljsbuild "1.0.5"]]
+  ...)
 ```
-Connecting to remote nREPL server...
-Loading /Users/yourusername/Library/Application Support/IntelliJIdea14/clojure-plugin/lib/cursive.jar!/cursive/repl/runtime.clj... done
-Clojure 1.7.0-beta2
-``` 
 
-### Start a figwheel Clojurescript repl on top of the Clojure repl
+### Create a `script/repl.clj` file
 
-In your repl window type:
-```
+Create a `script/repl.clj` file, it's contents should look like the
+following:
+
+```clj
 (use 'figwheel-sidecar.repl-api)
-=> nil
-```
-then type:
-
-```
+(start-figwheel! {:all-builds (figwheel-sidecar.repl/get-project-cljs-builds)})
 (cljs-repl)
 ```
 
+### Create a `clojure.main` "run configuration" in Intellij / Cursive
+
+* Click Run->Edit configurations. 
+* Click the `+` button at the top left and choose "Clojure REPL"
+* Enter a name in the name field (e.g. "REPL")
+* Choose the radio button "Use clojure.main in normal JVM process"
+* In the `Parameters` field put `script/repl.clj`
+* Click the OK button to save your repl config.
+
+### Connect!
+
+In Intellij make sure your remote repl config is selected and click
+the green "play" button to start your remote repl.
+
 You should see the following if everything is working correctly:
+
 ```
-Launching ClojureScript REPL for build: dev
+Focusing on build ids: dev
 Figwheel Controls:
           (stop-autobuild)                ;; stops Figwheel autobuilder
           (start-autobuild [id ...])      ;; starts autobuilder focused on optional ids
