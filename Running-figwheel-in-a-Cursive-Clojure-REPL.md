@@ -10,7 +10,7 @@ other versions as well):
 ### Overview
 
 These are the steps you need to take to get a ClojureScript figwheel
-repl going in Intellij: (see full details below)
+REPL going in Intellij: (see full details below)
 
 * Create a figwheel project and tweak your `project.clj`
 * Create a `script/repl.clj` file
@@ -61,12 +61,12 @@ following:
 * Enter a name in the name field (e.g. "REPL")
 * Choose the radio button "Use clojure.main in normal JVM process"
 * In the `Parameters` field put `script/repl.clj`
-* Click the OK button to save your repl config.
+* Click the OK button to save your REPL config.
 
 ### Connect!
 
-In Intellij make sure your remote repl config is selected and click
-the green "play" button to start your remote repl.
+In Intellij make sure your remote REPL config is selected and click
+the green "play" button to start your REPL.
 
 You should see the following if everything is working correctly:
 
