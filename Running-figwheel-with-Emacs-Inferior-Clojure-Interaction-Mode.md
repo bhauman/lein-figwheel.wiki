@@ -11,7 +11,7 @@ Create a `script/repl.clj` with the following contents:
 Edit your `.emacs` or `init.el` and add a function like the following if you are using the JAR in your current directory:
 
 ```elisp
-(defun cljs-node-repl ()
+(defun figwheel-repl ()
   (interactive)
   (run-clojure "lein trampoline run -m clojure.main script/repl.clj"))
 ```
