@@ -1,7 +1,7 @@
-## Staring Out
+## Starting Out
 
-[Quick Start](https://github.com/bhauman/lein-figwheel/wiki/Quick-Start)
-[[Running figwheel in a Cursive Clojure REPL]]
+* [Quick Start](https://github.com/bhauman/lein-figwheel/wiki/Quick-Start)
+* [[Running figwheel in a Cursive Clojure REPL]]
 
 
 
