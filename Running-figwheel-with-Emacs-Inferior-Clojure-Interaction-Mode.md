@@ -1,5 +1,3 @@
-The following instructions are for ClojureScript >= 0.0-3165.
-
 Assuming you already have `clojure-mode`, run `M-x package-list-packages` and install `inf-clojure`.
 
 Create a `script/repl.clj` with the following contents:
