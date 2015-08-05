@@ -40,7 +40,7 @@ Now you will need edit the `project.clj` as follows:
                  [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
-  :clean-targets ^{:protect false} [:target-path "out"]
+  :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -278,7 +278,7 @@ In `project.clj`:
                  [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
-  :clean-targets ^{:protect false} [:target-path "out"]
+  :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -333,7 +333,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
                  [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
-  :clean-targets ^{:protect false} [:target-path "out"]
+  :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -367,7 +367,7 @@ Edit the `project.clj`
                  [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
-  :clean-targets ^{:protect false} [:target-path "out"]
+  :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -418,7 +418,7 @@ In this case your build config would look like this:
                  [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
-  :clean-targets ^{:protect false} [:target-path "out"]
+  :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
@@ -449,7 +449,7 @@ Now you need to change your build config to output your compiled ClojureScript t
                  [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
-  :clean-targets ^{:protect false} [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
+  :clean-targets [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
