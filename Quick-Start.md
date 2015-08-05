@@ -36,10 +36,10 @@ Now you will need edit the `project.clj` as follows:
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.6.0"]
-                 [org.clojure/clojurescript "0.0-3211"]]
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.3"]]
+            [lein-figwheel "0.3.7"]]
   :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -273,11 +273,11 @@ The most correct but potentially slow solution is to use `:recompile-dependents 
 In `project.clj`:
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.6.0"]
-                 [org.clojure/clojurescript "0.0-3211"]
-                 [sablono "0.3.4"]]
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]
+                 [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.3"]]
+            [lein-figwheel "0.3.7"]]
   :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -328,11 +328,11 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.6.0"]
-                 [org.clojure/clojurescript "0.0-3211"]
-                 [sablono "0.3.4"]]
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]
+                 [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.3"]]
+            [lein-figwheel "0.3.7"]]
   :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -363,10 +363,10 @@ Edit the `project.clj`
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.6.0"]
-                 [org.clojure/clojurescript "0.0-3211"]]
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.3"]]
+            [lein-figwheel "0.3.7"]]
   :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -414,10 +414,10 @@ In this case your build config would look like this:
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.6.0"]
-                 [org.clojure/clojurescript "0.0-3211"]]
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.3"]]
+            [lein-figwheel "0.3.7"]]
   :clean-targets ^{:protect false} [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -445,10 +445,10 @@ Now you need to change your build config to output your compiled ClojureScript t
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.6.0"]
-                 [org.clojure/clojurescript "0.0-3211"]]
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "0.0-3308"]]
   :plugins [[lein-cljsbuild "1.0.5"]
-            [lein-figwheel "0.3.3"]]
+            [lein-figwheel "0.3.7"]]
   :clean-targets ^{:protect false} [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
   :cljsbuild {
     :builds [{:id "dev"
