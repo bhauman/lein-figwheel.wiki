@@ -1,0 +1,1 @@
+[Bash script for opening a file from the heads up display of Figwheel in IntelliJ IDEA](https://gist.github.com/kenfehling/c16dafb44f6d0ff3f23a)
