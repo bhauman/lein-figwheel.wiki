@@ -158,7 +158,7 @@ As you can see, side-effects from print functions happen on every reload. This m
 
 Let's create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) ClojureScript interface to React.js.
 
-First add `[sablono "0.3.4"]` to the `:dependencies` list in your `project.clj`.
+First add `[sablono "0.3.5"]` to the `:dependencies` list in your `project.clj`.
 
 You will need to restart Figwheel to pick up the new dependency.
 
@@ -364,7 +364,8 @@ Edit the `project.clj`
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "0.0-3308"]]
+                 [org.clojure/clojurescript "0.0-3308"]
+                 [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
   :clean-targets [:target-path "out"]
@@ -415,7 +416,8 @@ In this case your build config would look like this:
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "0.0-3308"]]
+                 [org.clojure/clojurescript "0.0-3308"]
+                 [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
   :clean-targets [:target-path "out"]
@@ -446,7 +448,8 @@ Now you need to change your build config to output your compiled ClojureScript t
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "0.0-3308"]]
+                 [org.clojure/clojurescript "0.0-3308"]
+                 [sablono "0.3.5"]]
   :plugins [[lein-cljsbuild "1.0.5"]
             [lein-figwheel "0.3.7"]]
   :clean-targets [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
