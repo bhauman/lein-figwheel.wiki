@@ -42,7 +42,7 @@ Now you will need edit the `project.clj` as follows:
     :builds [{:id "dev"
               :source-paths ["src"]
               :figwheel true
-              :compiler {:main hello-seymore.core} 
+              :compiler {:main "hello-seymore.core"} 
              }]
    })
 ```
@@ -271,7 +271,7 @@ In `project.clj`:
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.48"]
+                 [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
   :plugins [[lein-figwheel "0.3.9"]]
   :clean-targets [:target-path "out"]
@@ -325,7 +325,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.48"]
+                 [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
   :plugins [[lein-figwheel "0.3.9"]]
   :clean-targets [:target-path "out"]
@@ -359,7 +359,7 @@ Edit the `project.clj`
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.48"]
+                 [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
   :plugins [[lein-figwheel "0.3.9"]]
   :clean-targets [:target-path "out"]
