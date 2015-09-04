@@ -35,7 +35,7 @@ Now you will need edit the `project.clj` as follows:
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.48"]]
+                 [org.clojure/clojurescript "1.7.122"]]
   :plugins [[lein-figwheel "0.3.9"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
