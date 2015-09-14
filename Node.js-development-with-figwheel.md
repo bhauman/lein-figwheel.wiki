@@ -47,14 +47,14 @@ A minimal script:
 
 4) Start figwheel (which will compile the code and insert `figwheel.client/start` call to it) 
 
-```
+```sh
 $ lein figwheel server-dev # or rlwrap lein figwheel server-dev
-...
-Figwheel: Starting server at http://localhost:3449
-Focusing on build ids: server-dev
-Compiling "target/server_out/figwheel4node_server.js" ...
-...
-Prompt will show when figwheel connects to your application
+#-> ...
+#-> Figwheel: Starting server at http://localhost:3449
+#-> Focusing on build ids: server-dev
+#-> Compiling "target/server_out/figwheel4node_server.js" ...
+#-> ...
+#-> Prompt will show when figwheel connects to your application
 ```
 
 5) Write a .js script that puts all the pieces together:
@@ -71,11 +71,11 @@ goog.require("figwheel4node_server.core");
 
 6) Start the Node application
 
-```
+```sh
 $ node figwheel-server.js
-Hello from the Node!
-Figwheel: trying to open cljs reload socket
-Figwheel: socket connection established
+#-> Hello from the Node!
+#-> Figwheel: trying to open cljs reload socket
+#-> Figwheel: socket connection established
 ``` 
 
 (At this point you should see the `cljs.user=>` prompt in the figwheel terminal)
