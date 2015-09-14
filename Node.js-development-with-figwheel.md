@@ -2,13 +2,13 @@
 
 (*Last tested with: clojurescript "1.7.107", figwheel "0.3.9"*)
 
-You need:
+You want to write a program in Clojurescript that you can run with Node and you want to connect figwheel to it. You need to:
 
 1) [Create a ClojureScript Node script](https://github.com/clojure/clojurescript/wiki/Quick-Start#running-clojurescript-on-nodejs) f.ex. as described in the Cljs Quick-Start guide (but using Leiningen for builds)
 
 A minimal script:
 
-```clojure
+```cljs
 ;; ./server_src/figwheel4node_server/core.cljs
 (ns ^:figwheel-always figwheel4node-server.core
   (:require [cljs.nodejs :as nodejs]))
@@ -20,7 +20,7 @@ A minimal script:
 
 2) Add `:target :nodejs` to the build so that it will create the required `goog/bootstrap/nodejs.js`:
 
-```clojure
+```cljs
 ;; ./project.clj
 (defproject figwheel4node "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
@@ -83,5 +83,7 @@ $ node figwheel-server.js
 (At this point you should see the `cljs.user=>` prompt in the figwheel terminal)
 
 # Node.js module development with figwheel
+
+You want to create a Node module that you can include in an existing Node (JavaScript) application and/or you want to connect figwheel REPL to an existing Node application.
 
 TODO
