@@ -4,4 +4,5 @@
 * [[Running figwheel in a Cursive Clojure REPL]]
 * [[Running figwheel with Emacs Inferior Clojure Interaction Mode]]
 * [[Using the Figwheel REPL within NRepl]]
+* [[Node.js application development with figwheel]]
 
