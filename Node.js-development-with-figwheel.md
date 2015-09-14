@@ -42,8 +42,10 @@ A minimal script:
 
 3) Install dependencies (figwheel will warn you if missing):
 
-    npm install ws
-    # Optionally: npm install source-map-support
+```sh
+npm install ws
+# Optionally: npm install source-map-support
+```
 
 4) Start figwheel (which will compile the code and insert `figwheel.client/start` call to it) 
 
