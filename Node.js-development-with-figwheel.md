@@ -1,4 +1,4 @@
-# Node.js application development with figwheel
+# Node.js *standalone application* development with figwheel
 
 (*Last tested with: clojurescript "1.7.107", figwheel "0.3.9"*)
 
@@ -73,8 +73,24 @@ $ node target/server_out/figwheel4node_server_with_figwheel.js
 
 (At this point you should see the `cljs.user=>` prompt in the figwheel terminal)
 
-# Node.js module development with figwheel
+# Node.js *module* development with figwheel
 
 You want to create a Node module that you can include in an existing Node (JavaScript) application and/or you want to connect figwheel REPL to an existing Node application.
 
+1) Export the function from your Cljs code:
+
+```cljs
+;; snippet of ./server_src/figwheel4node_server/core.cljs
+(set! (.-exports js/module) #js {:hello #(println "Hello from ClojureScript!")})
+```
+
+2) Use it from a Node code:
+
+```js
+// ./main.js:
+var clj = require("./target/server_out/figwheel4node_server_with_figwheel.js");
+clj.hello();
+```
+
+And run it: `node main.js`
 TODO
