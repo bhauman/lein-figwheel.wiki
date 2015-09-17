@@ -292,7 +292,7 @@ In `project.clj`:
    })
 ```
 
-Reset the autobuilder in the REPL by typing `(reset-autobuild)` at the REPL prompt. This will reload this new configuration without having to restart the `lein figwheel` process. 
+Reset the autobuilder in the REPL by typing `(reload-config)` at the REPL prompt. This will reload this new configuration without having to restart the `lein figwheel` process. 
 
 Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
 
