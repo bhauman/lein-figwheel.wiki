@@ -42,7 +42,7 @@ Now you will need edit the `project.clj` as follows:
 (defproject hello-seymore "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.122"]]
-  :plugins [[lein-figwheel "0.3.9"]]
+  :plugins [[lein-figwheel "0.4.0"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -279,7 +279,7 @@ In `project.clj`:
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
-  :plugins [[lein-figwheel "0.3.9"]]
+  :plugins [[lein-figwheel "0.4.0"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -333,7 +333,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
-  :plugins [[lein-figwheel "0.3.9"]]
+  :plugins [[lein-figwheel "0.4.0"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -367,7 +367,7 @@ Edit the `project.clj`
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
-  :plugins [[lein-figwheel "0.3.9"]]
+  :plugins [[lein-figwheel "0.4.0"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -418,7 +418,7 @@ In this case your build config would look like this:
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
-  :plugins [[lein-figwheel "0.3.9"]]
+  :plugins [[lein-figwheel "0.4.0"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -449,7 +449,7 @@ Now you need to change your build config to output your compiled ClojureScript t
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.122"]
                  [sablono "0.3.5"]]
-  :plugins [[lein-figwheel "0.3.9"]]
+  :plugins [[lein-figwheel "0.4.0"]]
   :clean-targets [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
   :cljsbuild {
     :builds [{:id "dev"
