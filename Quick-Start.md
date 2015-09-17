@@ -300,7 +300,7 @@ What's happening here is that the ClojureScript compiler is recompiling the depe
 
 So while `:recompile-dependents true` works it's important to understand its downsides.
 
-Before continuing please remove `:recompile-dependents true` from the `project.clj` and type `(reset-autobuild)` at the REPL prompt again to reload the build configuration.
+Before continuing please remove `:recompile-dependents true` from the `project.clj` and type `(reload-config)` at the REPL prompt again to reload the build configuration.
 
 ##### Second option: `^:figwheel-always`
 
@@ -344,7 +344,7 @@ In this case we already have the `hello-seymore.core/render!` function so let's 
    })
 ```
 
-Now reload the configuration by typing `(reset-autobuild)` at the REPL prompt again, and reload your application in the browser (whenever you change a Figwheel config setting in the project.clj you will need to do reload the browser).
+Now reload the configuration by typing `(reload-config)` at the REPL prompt again, and reload your application in the browser (whenever you change a Figwheel config setting in the project.clj you will need to do reload the browser).
 
 Now your edits to `component.cljs` are displayed immediately again.
 
