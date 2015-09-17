@@ -75,7 +75,11 @@ $ node target/server_out/figwheel4node_server_with_figwheel.js
 
 # Node.js *module* development with figwheel
 
+**BEWARE: This is a draft. There are certainly better ways of doing this!**
+
 You want to create a Node module that you can include in an existing Node (JavaScript) application and/or you want to connect figwheel REPL to an existing Node application.
+
+## Common
 
 1) Export the function from your Cljs code:
 
@@ -84,13 +88,49 @@ You want to create a Node module that you can include in an existing Node (JavaS
 (set! (.-exports js/module) #js {:hello #(println "Hello from ClojureScript!")})
 ```
 
+## Development build for figwheel
+
+*(Using the same build and code as in the standalone Node application section.)*
+
 2) Use it from a Node code:
 
 ```js
 // ./main.js:
-var clj = require("./target/server_out/figwheel4node_server_with_figwheel.js");
+require("./target/server_out/figwheel4node_server_with_figwheel.js");
+var cljs = require("./target/server_out/figwheel4node_server/core.js");
+console.log("See ma, a JS object", cljs)
+cljs.hello();
+```
+
+3) Run it:
+
+    $ lein figwheel server-dev
+    $ node main.js
+
+## Production build
+
+2) Use it from a Node module:
+
+```js
+// ./main.js:
+var clj = require("./path/to/figwheel4node/target/server_out/figwheel4node_server_with_figwheel.js");
+console.log("See ma, a JS object", clj)
 clj.hello();
 ```
 
-And run it: `node main.js`
-TODO
+3) Configure the build
+
+```clj
+;; ./project.clj snippet of :cljsbuild :builds
+             {:id "server-prod"
+              :source-paths ["server_src"]
+              :compiler {:main figwheel4node-server.core
+                         :output-to "target/server_out/figwheel4node-server.core.js"
+                         :target :nodejs
+                         :optimizations :simple ;; notice this!
+                         }}
+```
+
+4) Compile: `lein cljsbuild once server-prod`
+
+5) Run it: `node main.js`
