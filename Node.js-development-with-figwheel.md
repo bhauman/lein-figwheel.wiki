@@ -14,8 +14,8 @@ A minimal script:
   (:require [cljs.nodejs :as nodejs]))
 (nodejs/enable-util-print!)
 (println "Hello from the Node!")
-;; It used to be necessary to (set! *main-cli-fn* -main) 
-;; (and define -main) but it doesn't seem to be the case anymore
+(def -main (fn [] nil))
+(set! *main-cli-fn* -main) ;; this is required
 ````
 
 2) Add `:target :nodejs` to the build so that it will create the required `goog/bootstrap/nodejs.js`:
@@ -32,13 +32,16 @@ A minimal script:
     :builds [{:id "server-dev"
               :source-paths ["server_src"]
               :figwheel true
-              :compiler {:output-to "target/server_out/figwheel4node_server.js"
+              :compiler {:main figwheel4node-server.core
+                         :output-to "target/server_out/figwheel4node_server_with_figwheel.js"
                          :output-dir "target/server_out"
                          :target :nodejs
                          :optimizations :none
                          :source-map true }}]}
   :figwheel {})
 ```
+
+Thanks to `:main`, the resulting `figwheel4node_server_with_figwheel.js` connect script will contain all the necessary imports etc. (in addition to an invocation of `figwheeel.client/start`) to be runnable directly by Node.
 
 3) Install dependencies (figwheel will warn you if missing):
 
@@ -59,22 +62,10 @@ $ lein figwheel server-dev # or rlwrap lein figwheel server-dev
 #-> Prompt will show when figwheel connects to your application
 ```
 
-5) Write a .js script that puts all the pieces together:
-
-```js
-// ./figwheel.js
-try {
-    require("source-map-support").install();
-} catch(err) {}
-require("./target/server_out/goog/bootstrap/nodejs");
-require("./target/server_out/figwheel4node_server");
-goog.require("figwheel4node_server.core");
-```
-
-6) Start the Node application
+5) Start the Node application
 
 ```sh
-$ node figwheel-server.js
+$ node target/server_out/figwheel4node_server_with_figwheel.js
 #-> Hello from the Node!
 #-> Figwheel: trying to open cljs reload socket
 #-> Figwheel: socket connection established
