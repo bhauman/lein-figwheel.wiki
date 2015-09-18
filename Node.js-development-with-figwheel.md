@@ -80,8 +80,6 @@ $ node target/server_out/figwheel4node_server_with_figwheel.js
 
 # Node.js *module* development with figwheel
 
-**BEWARE: This is a draft. There are certainly better ways of doing this!**
-
 You want to create a Node module that you can include in an existing Node (JavaScript) application and/or you want to connect figwheel REPL to an existing Node application.
 
 ## Common
