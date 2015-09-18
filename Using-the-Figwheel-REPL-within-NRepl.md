@@ -12,8 +12,9 @@ Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
 
 Adding the `:nrepl-port` to the config will cause figwheel to start an 
-nREPL server into the running Figwheel process. This nREPL server has Cider 
-and Piggieback middleware included.
+nREPL server into the running Figwheel process. As of Figwheel 0.4.0, neither the piggieback or cider middleware are included.
+
+In order to include the piggieback middleware, modify your project.clj as shown in the installation instructions at https://github.com/cemerick/piggieback
 
 Then run `lein figwheel` to start the nrepl server.
 
