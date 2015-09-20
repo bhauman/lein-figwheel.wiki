@@ -1,7 +1,6 @@
 This has been tested with the following versions (but may work with
 other versions as well):
 
-* `figwheel "0.4.0"`
 * `figwheel-sidecar "0.4.0"`
 * `cursive clojure 0.1.62`
 * `clojure 1.7.0`
@@ -34,12 +33,11 @@ Your `:dependencies` and `:plugins` should look like the following:
 (defproject figwheel-test "0.1.0-SNAPSHOT"
   ...
   :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "0.0-3308"]
+                 [org.clojure/clojurescript "1.7.122"]
                  [org.clojure/core.async "0.1.346.0-17112a-alpha"]
-                 [figwheel "0.3.6"]
-                 [figwheel-sidecar "0.3.6"]]
+                 [figwheel-sidecar "0.4.0"]]
 
-  :plugins [[lein-cljsbuild "1.0.5"]]
+  :plugins [[lein-cljsbuild "1.1.0"]]
   ...)
 ```
 
@@ -59,6 +57,7 @@ following:
 
 * Click **Run->Edit** configurations. 
 * Click the `+` button at the top left and choose **Clojure REPL**
+* Choose a **Local REPL**
 * Enter a name in the **Name** field (e.g. "REPL")
 * Choose the radio button **Use clojure.main in normal JVM process**
 * In the **Parameters** field put `script/repl.clj`
