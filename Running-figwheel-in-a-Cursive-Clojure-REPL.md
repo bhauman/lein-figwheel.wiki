@@ -1,11 +1,11 @@
 This has been tested with the following versions (but may work with
 other versions as well):
 
-* `figwheel "0.3.6"`
-* `figwheel-sidecar "0.3.6"`
+* `figwheel "0.4.0"`
+* `figwheel-sidecar "0.4.0"`
 * `cursive clojure 0.1.56`
 * `clojure 1.7.0`
-* `clojurescript 0.0-3308`
+* `clojurescript 1.7.122`
 
 ### Overview
 
