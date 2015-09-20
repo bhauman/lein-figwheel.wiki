@@ -1,6 +1,6 @@
 # Using the Figwheel REPL within nREPL
 
-#### Your mileage may vary
+This requires `figwheel 0.4.0`
 
 ### Config
 
