@@ -25,7 +25,7 @@ on the `figwheel` template.
 
 `cd` into your project's newly created dir and in the
 `project.clj` **remove `lein-figwheel` from `:plugins`**. Change
-your `:dependencies` to include `figwheel` and `figwheel-sidecar`:
+your `:dependencies` to include `figwheel-sidecar`:
 
 Your `:dependencies` and `:plugins` should look like the following:
 
