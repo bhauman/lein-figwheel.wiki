@@ -3,7 +3,7 @@ other versions as well):
 
 * `figwheel "0.4.0"`
 * `figwheel-sidecar "0.4.0"`
-* `cursive clojure 0.1.56`
+* `cursive clojure 0.1.62`
 * `clojure 1.7.0`
 * `clojurescript 1.7.122`
 
