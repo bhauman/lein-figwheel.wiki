@@ -104,9 +104,4 @@ So all these functions are available within the Clojure nREPL for your convenien
 
 ## Emacs Cider notes
 
-* don't set `cider-repl-use-pretty-printing` to `t` it will cause the Figwheel REPL to
-  error because ClojureScript doesn't have pprint yet
-
-
-
-
+* If you're not running ClojureScript 0.0-3255+ then don't set `cider-repl-use-pretty-printing` to `t`. This prevents the Figwheel REPL from erroring due to a lack of pprint support in ClojureScript.
