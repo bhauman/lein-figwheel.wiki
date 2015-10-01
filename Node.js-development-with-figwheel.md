@@ -78,6 +78,9 @@ $ node target/server_out/figwheel4node_server_with_figwheel.js
 
 (At this point you should see the `cljs.user=>` prompt in the figwheel terminal)
 
+To see the start of a reloadable express app in cljs look here: (https://gist.github.com/bhauman/c63123a5c655d77c3e7f)[https://gist.github.com/bhauman/c63123a5c655d77c3e7f]
+
+
 # Node.js *module* development with figwheel
 
 You want to create a Node module that you can include in an existing Node (JavaScript) application and/or you want to connect figwheel REPL to an existing Node application.
