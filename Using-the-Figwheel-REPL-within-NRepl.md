@@ -55,6 +55,20 @@ Type `:cljs/quit` to stop the ClojureScript REPL
 When you do this make sure that you have your app open in a browser (or other host).
 You may need to refresh the browser to get your `cljs.user>` REPL prompt to show up.
 
+Alternatively you can add the following function and binding to your emacs:
+```elisp
+(defun cider-figwheel-repl ()
+  (interactive)
+  (save-some-buffers)
+  (with-current-buffer (cider-current-repl-buffer)
+    (goto-char (point-max))
+    (insert "(require 'figwheel-sidecar.repl-api)
+             (figwheel-sidecar.repl-api/cljs-repl)")
+    (cider-repl-return)))
+
+(global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
+```
+
 ### Figwheel system api available in nREPL 
 
 It is interesting to note that all the Figwheel system control functions that
