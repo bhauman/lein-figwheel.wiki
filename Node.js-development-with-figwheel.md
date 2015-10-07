@@ -1,3 +1,5 @@
+> Currently not working on Windows see issue #187
+
 # Content
 
  1. [Node.js *standalone application* development with figwheel](#nodejs-standalone-application-development-with-figwheel)
