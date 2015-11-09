@@ -89,3 +89,26 @@ Figwheel Controls:
 Prompt will show when figwheel connects to your application
 Type `:cljs/quit` to stop the ClojureScript REPL
 ```
+
+
+### Opening Files in IntelliJ (optional)
+
+To open files within IntelliJ from the figwheel error message, create a ~/bin/open-in-intellij script similar to the following:
+
+```
+#!/bin/sh
+FILENAME=$1
+LINENUM=$2
+
+curl -silent -o /dev/null http://127.0.0.1:63330/file?file=$FILENAME\&line=$LINENUM
+```
+
+Next, add the `:open-file-command` option to the root level `:figwheel` configuration in `project.clj`:
+
+```clj
+(defproject figwheel-test "0.1.0-SNAPSHOT"
+  ...
+  :figwheel {:open-file-command "open-in-intellij"}
+  ...)
+```
+
