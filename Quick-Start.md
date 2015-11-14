@@ -224,8 +224,6 @@ Something else to notice is that the call to `add-watch` is getting called over 
 
 Also, you will notice that we have a top level call to `render!` at the end of the file. This forces a re-render every time the file is loaded. This is helpful so that we will render app changes as we edit the file.
 
-Now this top level `render!` call will keep our application up to date as long as we are editing the `core.cljs` file, but it will fail to help us if we edit another.
-
 Remove the `like-seymore` function from the `core.cljs` file and add it to its own file `src/hello_symore/components.cljs`.
 
 Updated `core.cljs`:
@@ -259,94 +257,7 @@ New `src/hello_seymore/components.cljs`:
                     "Thumbs up"]]]))
 ```
 
-As long as Figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will notice that you won't see the change reflected in the application running in the browser.
-
-The reason we didn't see the change reflected in the running app is because we need to have the `render!` function get called again.
-
-There are three ways to fix this. I will explore these next.
-
-### App reloading when working on other namespaces
-
-It is a common need to reinitialize an application in some way after some code has been reloaded. In the counter application we kind of cheated and placed a call to `render!` at the top level so that every time edited that `core.cljs` file render would get called and we would see the new changes. We will need something else to call `render!` when we are editing files other than `core.cljs`.
-
-##### First option: `:recompile-dependents`
-
-The most correct but potentially slow solution is to use `:recompile-dependents true` in your build configuration as follows.
-
-In `project.clj`:
-```clojure
-(defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.122"]
-                 [sablono "0.3.6"]]
-  :plugins [[lein-figwheel "0.4.1"]]
-  :clean-targets [:target-path "out"]
-  :cljsbuild {
-    :builds [{:id "dev"
-              :source-paths ["src"]
-              :figwheel true
-              :compiler {:main hello-seymore.core
-                         :recompile-dependents true ;<-- add this
-                         } 
-             }]
-   })
-```
-
-Reset the autobuilder in the REPL by typing `(reload-config)` at the REPL prompt. This will reload this new configuration without having to restart the `lein figwheel` process. 
-
-Now add and remove the word "quantified" in `components.cljs` a few times and you will see that the application gets refreshed as expected.
-
-What's happening here is that the ClojureScript compiler is recompiling the dependents and transitive dependents for the file that changed.  If you look in your developer tools console you will see several files being reloaded not just the file that changed.  This is useful for keeping everything up to date but as your application grows this can cause large recompiles and you will have to wait longer for your app to update.  This could also make you vulnerable to certain sections of code that were not written in a reloadable manner in a large project.
-
-So while `:recompile-dependents true` works it's important to understand its downsides.
-
-Before continuing please remove `:recompile-dependents true` from the `project.clj` and type `(reload-config)` at the REPL prompt again to reload the build configuration.
-
-##### Second option: `^:figwheel-always`
-
-Another approach to this problem of triggering a re-render is to force the `hello-seymore.core` namespace to get reloaded every time a '.cljs' file changes.
-
-First edit `components.cljs` a couple times to verify that the changes are not loading.
-
-Then just add `^:figwheel-always` in front of the `hello-seymore.core` in the `core.cljs` file as so:
-
-```clojure
-(ns ^:figwheel-always hello-seymore.core
-  (:require [sablono.core :as sab]
-            [hello-seymore.components :refer [like-seymore]]))
-```
-
-Now if you place "dubious" where "quantified" was in `components.cljs` you will see the change appear in the running application.
-
-The downsides of using `^:figwheel-always` is that the whole file is getting reloaded whenever another file gets changed and you may not want this behavior.
-
-Now remove `^:figwheel-always` and you will notice that the previous behavior returns and behavior changes to `components.cljs` do not get rendered immediately in the running app.
-
-##### Third option: `:on-jsload`
-
-Probably the best overall solution is to have a specific hook that gets called after new code has been reloaded.
-
-In this case we already have the `hello-seymore.core/render!` function so let's use that. You configure the `:on-jsload` hook in your `project.clj` as follows:
-
-```clojure
-(defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.122"]
-                 [sablono "0.3.6"]]
-  :plugins [[lein-figwheel "0.4.1"]]
-  :clean-targets [:target-path "out"]
-  :cljsbuild {
-    :builds [{:id "dev"
-              :source-paths ["src"]
-              :figwheel { :on-jsload "hello-seymore.core/render!" } ;<-- add this
-              :compiler { :main hello-seymore.core } 
-             }]
-   })
-```
-
-Now reload the configuration by typing `(reload-config)` at the REPL prompt again, and reload your application in the browser (whenever you change a Figwheel config setting in the project.clj you will need to do reload the browser).
-
-Now your edits to `component.cljs` are displayed immediately again.
+As long as Figwheel was running this whole time your refactor should have been live loaded into the browser. After reflecting on the coolness of this, go ahead and edit the `components.cljs` file and remove the word "quantified" and save it. You will see your changes show up as expected.
 
 ### Auto-reloading CSS
 
