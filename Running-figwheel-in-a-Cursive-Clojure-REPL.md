@@ -48,10 +48,10 @@ following:
 
 ```clj
 (use 'figwheel-sidecar.repl-api)
-(start-figwheel! {:all-builds (figwheel-sidecar.repl/get-project-cljs-builds)})
+(start-figwheel!) ;; <-- fetches configuration 
 (cljs-repl)
 ```
-*note: leiningen profile merging won't occur with `figwheel-sidecar.repl/get-project-cljs-builds`*
+*note: leiningen profile merging won't occur when fetching config from project.clj*
 
 ### Create a `clojure.main` Cursive REPL Configuration
 
