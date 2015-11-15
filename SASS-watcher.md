@@ -24,6 +24,7 @@ Note the main differences:
 * added `sass-config`.
 * added `SassWatcher` component. Uses `java.lang.Runtime` to create a long running process.
 * added the component to the `system-map`.
+* removed `app-server`. Not needed for this example.
 
 ```clojure
 (require
