@@ -7,8 +7,7 @@ This example shows how to add a SASS watcher to your Figwheel start script.
 .
 ├── resources
 │   └── public
-│       ├── css
-│       └── js
+│       └── css
 ├── sass
 ├── script
 ├── src
