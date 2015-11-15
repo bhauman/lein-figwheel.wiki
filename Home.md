@@ -9,3 +9,4 @@
 ## Scripting
 
 * [[SASS watcher]]
+* [[HTML watcher including browser reloading]]
