@@ -10,3 +10,4 @@
 
 * [[SASS watcher]]
 * [[HTML watcher including browser reloading]]
+* [[HTML5 desktop notifications]]
