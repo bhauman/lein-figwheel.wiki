@@ -48,7 +48,7 @@ Now you will need edit the `project.clj` as follows:
     :builds [{:id "dev"
               :source-paths ["src"]
               :figwheel true
-              :compiler {:main "hello-seymore.core"} 
+              :compiler {:main "hello-seymore.core"}
              }]
    })
 ```
