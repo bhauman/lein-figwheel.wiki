@@ -280,6 +280,14 @@ figwheel-sidecar.repl-api/api-help
 
 So all these functions are available within the Clojure nREPL for your convenience.
 
+### Taking advantage of the `user.clj` 
+
+
+
+### Setting up Cider
+
+
+
 
 
 ### cider and elisp
