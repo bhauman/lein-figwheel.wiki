@@ -2,7 +2,20 @@
 
 > Currently being edited
 
-This requires `figwheel 0.5.0` or later.
+[nREPL](https://github.com/clojure/tools.nrepl) is a Clojure network REPL that provides a REPL server and client, along with some common APIs of use to IDEs and other tools that may need to evaluate Clojure code in remote environments.
+
+When you run `lein repl` it defaults to an nREPL repl using [reply](https://github.com/trptcolin/reply) for some terminal REPL goodness (readline support, etc).
+
+The current default for connecting to a Clojure process remotely is nREPL this is likely to change in the near future with the coming release of Clojure 1.8 which has the new [Socket REPL support](http://dev.clojure.org/display/design/Socket+Server+REPL).  Until then nREPL continues to be the standard.
+
+In the past it has been very challenging to get a ClojureScript/Figwheel REPL up and running over a nREPL connection.  This has changed recently as new versions of leiningen and figwheel have enabled this to work with much less configuration.
+
+### Requirements
+
+You must be using leiningen 2.5.3 or later. 
+You must also be using `figwheel-sidecar 0.5.0` or later.
+
+
 
 ### First the classpath
 
