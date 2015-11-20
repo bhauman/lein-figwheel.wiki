@@ -1,8 +1,49 @@
 # Using the Figwheel REPL within nREPL
 
-This requires `figwheel 0.4.0`
+This requires `figwheel 0.5.0` or later.
 
-### Config
+### First the classpath
+
+If you don't use `lein cljsbuild` or `lein figwheel` to start your compile 
+process it is quite likely that your classpath is missing your ClojureScript 
+source paths.
+
+A typical `project.clj`:
+
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  :description "FIXME: write this!"
+  :url "http://example.com/FIXME"
+  :license {:name "Eclipse Public License"
+            :url "http://www.eclipse.org/legal/epl-v10.html"}
+
+  :dependencies [[org.clojure/clojure "1.7.0"]
+                 [org.clojure/clojurescript "1.7.170"]]
+
+  :plugins [[lein-figwheel "0.5.0-1"]]
+
+  :source-paths ["src"] ;; <--- Note classpath
+
+  :clean-targets ^{:protect false} ["resources/public/js" :target]
+
+  :cljsbuild {:builds
+              [{:id "dev"
+                :source-paths ["cljs_src"] <--- note this isn't in source-paths above
+                :figwheel true
+                :compiler {:main repler.core
+                           :asset-path "js/out"
+                           :output-to "resources/public/js/repler.js"
+                           :output-dir "resources/public/js/out" }}]})
+```
+
+
+
+
+
+### Simple usage with leiningen
+
+
+
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
