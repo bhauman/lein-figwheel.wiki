@@ -224,7 +224,7 @@ namespace.
 
 You can see the docs for the api in nREPL like so (you must be back at the nREPL prompt):
 ```
-user> (api-help)
+user> (figwheel-sidecar.repl-api/api-help)
 ```
 
 The result will be:
