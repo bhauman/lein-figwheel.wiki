@@ -293,6 +293,44 @@ So all these functions are available within the Clojure nREPL for your convenien
 
 ### Taking advantage of the `user.clj` 
 
+When you start a Clojure process it looks for a `user.clj` on your classpath and loads it. You can take advantage of this to have some helper functions available to you when you connect to your nREPL environment.
+
+First let's add a source path that is only see at development time.
+
+
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :source-paths ["src"] 
+  :profiles 
+    {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
+                          [figwheel-sidecar "0.5.0-1"]]
+           :source-paths ["cljs_src" "dev"] }} ;; <-- Note the addition of "dev"
+  :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
+  ...
+ )
+```
+
+So now the `dev` directory will only be on the classpath at development time.  
+
+Now all we need to do is create a `dev/user.clj`:
+
+```
+(ns user
+  (:use [figwheel-sidecar.repl-api :as ra]))
+
+(defn start [] (ra/start-figwheel!))
+
+(defn stop [] (ra/stop-figwheel!))
+
+(defn cljs [] (ra/cljs-repl "dev"))
+```
+
+Now when you run `lein repl` this `user.clj` file will be available and you will have access to all the functions that you have defined in there.
+
+
+
+
 
 
 ### Setting up Cider
