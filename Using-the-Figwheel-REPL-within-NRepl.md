@@ -404,7 +404,8 @@ cljs.user>
 Now with your cursor in a `.cljs` file that is part of your project you can use
 
 `C-x C-e` Evaluate the form preceding point and display the result in the echo area.
-`C-c C-l`
+
+
 
 ### cider and elisp
 
@@ -416,8 +417,10 @@ Alternatively you can add the following function and binding to your emacs:
   (with-current-buffer (cider-current-repl-buffer)
     (goto-char (point-max))
     (insert "(require 'figwheel-sidecar.repl-api)
+             (figwheel-sidecar.repl-api/start-figwheel!) ; idempotent
              (figwheel-sidecar.repl-api/cljs-repl)")
-    (cider-repl-return)))
+    (cider-repl-return)
+    (run-at-time "1 sec" nil #'cider-repl-set-ns (cider-current-ns))))
 
 (global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
 ```
