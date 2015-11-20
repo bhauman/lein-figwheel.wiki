@@ -112,6 +112,26 @@ An important note about configuration.  The `(start-figwheel!)` will automatical
 pull your configuration from the `project.clj` BUT ... **no leiningen profile merging will occur** 
 (this is because we are reading it raw from the `project.clj` file).
 
+You can pass the configuration straight into the `figwheel-sidecar.repl-api/start-figwheel!` function if you prefer:
+
+```
+user> (def figwheel-config
+        {:figwheel-options {} ;; <-- figwheel server config goes here 
+         :build-ids ["dev"]   ;; <-- a vector of build ids to start autobuilding
+         :all-builds          ;; <-- supply your build configs here
+           [{:id "dev"
+             :figwheel true
+             :source-paths ["cljs-src"]
+             :compiler {:main "repler.core"
+                        :asset-path "out/js"
+                        :output-to "resources/public/js/repler.js"
+                        :output-dir "resources/public/js/out" }}]})
+user> (start-figwheel! figwheel-config)
+```
+
+
+
+
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
