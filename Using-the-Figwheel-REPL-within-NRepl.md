@@ -83,7 +83,7 @@ I'm going to add `figwheel-sidecar` as a development time dependency:
 
 ### Launching figwheel from nREPL
 
-At this let's test that you can launch figwheel from nREPL:
+At this point let's test and see that you can launch figwheel from nREPL:
 
 In the root of your project directory (where your project.clj is) start nREPL:
 
