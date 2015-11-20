@@ -121,7 +121,7 @@ You have successfully started figwheel within an nREPL session!
 
 An important note about configuration:  The `(start-figwheel!)` call will automatically 
 pull your configuration from the `project.clj` BUT ... **no leiningen profile merging will occur** 
-(this is because we are reading it raw from the `project.clj` file).
+(this is because we are reading the config raw from the `project.clj` file).
 
 You can pass a configuration straight into the `figwheel-sidecar.repl-api/start-figwheel!` function if you prefer:
 
