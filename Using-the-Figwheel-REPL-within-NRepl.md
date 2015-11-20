@@ -123,11 +123,21 @@ user> (def figwheel-config
              :figwheel true
              :source-paths ["cljs-src"]
              :compiler {:main "repler.core"
-                        :asset-path "out/js"
+                        :asset-path "js/out"
                         :output-to "resources/public/js/repler.js"
                         :output-dir "resources/public/js/out" }}]})
 user> (start-figwheel! figwheel-config)
+Figwheel: Starting server at http://localhost:3449
+Figwheel: Watching build - dev
+Compiling "resources/public/js/repler.js" from ["src"]...
+Successfully compiled "resources/public/js/repler.js" in 2.06 seconds.
+#<SystemMap>
 ```
+
+Now that we can configure and launch the figwheel autobuilding process from nREPL let's 
+look at launching the Figwheel REPL.
+
+### Launching the figwheel CLJS REPL
 
 
 
