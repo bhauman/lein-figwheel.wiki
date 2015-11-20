@@ -230,35 +230,52 @@ user> (api-help)
 The result will be:
 
 ```
-cljs-repl  ([] [id])
-Starts a Figwheel ClojureScript REPL for the provided build id (or the first default id).
-
-fig-status  ([])
-Display the current status of the running Figwheel system.
-
-start-autobuild  ([& ids])
-Starts a Figwheel autobuild process for the builds associated with the provided ids (or the current default ids).
-
-stop-autobuild  ([])
-Stops the currently running autobuild process.
-
-build-once  ([& ids])˘
-Compiles the builds with the provided build ids (or the current default ids) once.
-
-clean-builds  ([& ids])
-Deletes the compiled artifacts for the builds with the provided build ids (or the current default ids).
-
-switch-to-build  ([& ids])
-Stops the currently running autobuilder and starts building the builds with the provided ids.
-
-reset-autobuild  ([])
-Stops the currently running autobuilder, cleans the current builds, and starts building the default builds again.
-
-api-help  ([])
-Print out help for the Figwheel REPL api
-
-add-dep  ([dep])
-Attempts to add a maven dependency from clojars.
+-------------------------
+figwheel-sidecar.repl-api/cljs-repl
+([] [id])
+  Starts a Figwheel ClojureScript REPL for the provided build id (or
+the first default id).
+-------------------------
+figwheel-sidecar.repl-api/fig-status
+([])
+  Display the current status of the running Figwheel system.
+-------------------------
+figwheel-sidecar.repl-api/start-autobuild
+([& ids])
+  Starts a Figwheel autobuild process for the builds associated with
+the provided ids (or the current default ids).
+-------------------------
+figwheel-sidecar.repl-api/stop-autobuild
+([& ids])
+  Stops the currently running autobuild process.
+-------------------------
+figwheel-sidecar.repl-api/build-once
+([& ids])
+  Compiles the builds with the provided build ids
+(or the current default ids) once.
+-------------------------
+figwheel-sidecar.repl-api/clean-builds
+([& ids])
+  Deletes the compiled artifacts for the builds with the provided
+build ids (or the current default ids).
+-------------------------
+figwheel-sidecar.repl-api/switch-to-build
+([& ids])
+  Stops the currently running autobuilder and starts building the
+builds with the provided ids.
+-------------------------
+figwheel-sidecar.repl-api/reset-autobuild
+([])
+  Stops the currently running autobuilder, cleans the current builds,
+and starts building the default builds again.
+-------------------------
+figwheel-sidecar.repl-api/reload-config
+([])
+  Reloads the build config, and resets the autobuild.
+-------------------------
+figwheel-sidecar.repl-api/api-help
+([])
+  Print out help for the Figwheel REPL api
 ```
 
 So all these functions are available within the Clojure nREPL for your convenience.
