@@ -330,14 +330,81 @@ Now all we need to do is create a `dev/user.clj`:
 
 Now when you run `lein repl` this `user.clj` file will be available and you will have access to all the functions that you have defined in there.
 
+
 ### Setting up Cider
 
+> **Super Advanced**
+
+Please see the excellent Brave and True guide on setting up [Emacs for Clojure](http://www.braveclojure.com/basic-emacs/) 
+
+Once you have nREPL working you may want to try and set up Cider.
 [Cider](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks for Emacs!
 
+First you will need to include the Cider nREPL middleware in your `project.clj`:
 
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :profiles 
+    {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
+                          [figwheel-sidecar "0.5.0-1"]]
+           :source-paths ["cljs_src" "dev"] }
+     :repl { :plugins [[cider/cider-nrepl "0.9.1"]] }} ; <-- Note this
+  :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
+  ...
+ )
+```
 
+Above we added the `cider/cider-nrepl` leiningen plugin.
 
+Next we will want to connect to this from Emacs you must already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
 
+First (install the Cider Emacs package)[https://github.com/clojure-emacs/cider#installation-via-packageel]:
+
+```
+M-x package-install [RET] cider [RET]
+```  
+
+Now in Emacs just put your cursor in a `.clj` or `.cljs` buffer that is part of the project you are configuring. Once there type `M-x cider-jack-in` this will automatically call `lein nrepl`
+under the hood and then connect a repl to it. 
+
+If this all succeeds you will see a Clojure REPL in an Emacs buffer. You can now start figwheel as before but inside Emacs
+
+```
+user> (use 'figwheel-sidecar.repl-api)
+nil
+user> (start-figwheel!)
+Figwheel: Starting server at http://localhost:3449
+Figwheel: Watching build - dev
+Compiling "resources/public/js/repler.js" from ["src"]...
+Successfully compiled "resources/public/js/repler.js" in 2.06 seconds.
+#<SystemMap>
+user> (cljs-repl)
+Launching ClojureScript REPL for build: dev
+Figwheel Controls:
+          (stop-autobuild)                ;; stops Figwheel autobuilder
+          (start-autobuild [id ...])      ;; starts autobuilder focused on optional ids
+          (switch-to-build id ...)        ;; switches autobuilder to different build
+          (reset-autobuild)               ;; stops, cleans, and starts autobuilder
+          (reload-config)                 ;; reloads build config and resets autobuild
+          (build-once [id ...])           ;; builds source one time
+          (clean-builds [id ..])          ;; deletes compiled cljs target files
+          (print-config [id ...])         ;; prints out build configurations
+          (fig-status)                    ;; displays current state of system
+  Switch REPL build focus:
+          :cljs/quit                      ;; allows you to switch REPL to another build
+    Docs: (doc function-name-here)
+    Exit: Control+C or :cljs/quit
+ Results: Stored in vars *1, *2, *3, *e holds last exception object
+Prompt will show when Figwheel connects to your application
+To quit, type: :cljs/quit
+cljs.user>
+```
+
+Now with your cursor in a `.cljs` file that is part of your project you can use
+
+`C-x C-e` Evaluate the form preceding point and display the result in the echo area.
+`C-c C-l`
 
 ### cider and elisp
 
