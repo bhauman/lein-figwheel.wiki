@@ -1,4 +1,4 @@
-# Using the Figwheel within nREPL
+# Using Figwheel within nREPL
 
 > Currently being edited
 
