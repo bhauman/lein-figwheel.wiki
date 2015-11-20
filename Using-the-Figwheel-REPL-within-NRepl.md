@@ -144,9 +144,74 @@ CLJS REPL to work over an nREPL connection we will need to install nREPL
 middleware that intercepts the nREPL input messages and 
 evals them in a ClojureScript REPL.
 
-This is what [piggieback](https://github.com/cemerick/piggieback) does
+This is what [piggieback](https://github.com/cemerick/piggieback) does.
+
+Let's add piggieback nREPL middleware to our `project.clj`.
+
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :source-paths ["src"] 
+  :profiles 
+    {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"] <-- Note
+                          [figwheel-sidecar "0.5.0-1"]]
+           :source-paths ["cljs_src"] }}
+  :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]} <-- Note
+  ...
+ )
+```
+
+So we added the `[com.cemerick/piggieback "0.2.1"]` to our development time dependencies and
+we added the piggieback middleware hook to our `:nrepl-middleware`.
+
+Now we have everything we need to use Figwheel from nREPL.
 
 
+To check that this is working launch nREPL again from lein:
+
+```
+lein repl
+```
+
+and at the prompt try this:
+
+```
+user> (use 'figwheel-sidecare.repl-api)
+nil
+user> (start-figwheel!)
+Figwheel: Starting server at http://localhost:3449
+Figwheel: Watching build - dev
+Compiling "resources/public/js/repler.js" from ["src"]...
+Successfully compiled "resources/public/js/repler.js" in 2.06 seconds.
+#<SystemMap>
+user> (cljs-repl)
+Launching ClojureScript REPL for build: dev
+Figwheel Controls:
+          (stop-autobuild)                ;; stops Figwheel autobuilder
+          (start-autobuild [id ...])      ;; starts autobuilder focused on optional ids
+          (switch-to-build id ...)        ;; switches autobuilder to different build
+          (reset-autobuild)               ;; stops, cleans, and starts autobuilder
+          (reload-config)                 ;; reloads build config and resets autobuild
+          (build-once [id ...])           ;; builds source one time
+          (clean-builds [id ..])          ;; deletes compiled cljs target files
+          (print-config [id ...])         ;; prints out build configurations
+          (fig-status)                    ;; displays current state of system
+  Switch REPL build focus:
+          :cljs/quit                      ;; allows you to switch REPL to another build
+    Docs: (doc function-name-here)
+    Exit: Control+C or :cljs/quit
+ Results: Stored in vars *1, *2, *3, *e holds last exception object
+Prompt will show when Figwheel connects to your application
+To quit, type: :cljs/quit
+cljs.user>
+```
+
+Note that you will have to have figwheel setup correctly and will have to
+open your application in the browser before the `cljs.user>` prompt will appear.
+
+Hopefully this is all working for you. Please remember that using figwheel withing nREPL is
+still considered advanced level stuff.  If you are still new to Figwheel and CLJS development 
+this is probably not the place to start.   
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
 ```
