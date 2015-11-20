@@ -216,49 +216,6 @@ Hopefully this is all working for you. Please remember that using figwheel withi
 still considered advanced level stuff.  If you are still new to Figwheel and CLJS development 
 this is probably not the place to start.   
 
-### Start Figwheel REPL within nREPL
-```
-user> (use 'figwheel-sidecar.repl-api)
-user> (cljs-repl)
-```
-
-This will launch the Figwheel REPL and you will see:
-```
-Launching ClojureScript REPL for build: example
-Figwheel Controls:
-          (stop-autobuild)           ;; stops Figwheel autobuilder
-          (start-autobuild [id ...]) ;; starts autobuilder focused on optional ids
-          (switch-to-build id ...)   ;; switches autobuilder to different build
-          (reset-autobuild)          ;; stops, cleans, and starts autobuilder
-          (build-once [id ...])      ;; builds source once time
-          (clean-build [id ..])      ;; deletes compiled cljs target files
-          (fig-status)               ;; displays current state of system
-          (add-dep [org.om/om "0.8.1"]) ;; add a dependency. very experimental
-  Switch REPL build focus:
-          :cljs/quit                 ;; allows you to switch REPL to another build
-    Docs: (doc function-name-here)
-    Exit: Control+C or :cljs/quit
- Results: Stored in vars *1, *2, *3, *e holds last exception object
-Prompt will show when figwheel connects to your application
-Type `:cljs/quit` to stop the ClojureScript REPL
-```
-When you do this make sure that you have your app open in a browser (or other host).
-You may need to refresh the browser to get your `cljs.user>` REPL prompt to show up.
-
-Alternatively you can add the following function and binding to your emacs:
-```elisp
-(defun cider-figwheel-repl ()
-  (interactive)
-  (save-some-buffers)
-  (with-current-buffer (cider-current-repl-buffer)
-    (goto-char (point-max))
-    (insert "(require 'figwheel-sidecar.repl-api)
-             (figwheel-sidecar.repl-api/cljs-repl)")
-    (cider-repl-return)))
-
-(global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
-```
-
 ### Figwheel system api available in nREPL 
 
 It is interesting to note that all the Figwheel system control functions that
@@ -306,6 +263,21 @@ Attempts to add a maven dependency from clojars.
 
 So all these functions are available within the Clojure nREPL for your convenience.
 
-## Emacs Cider notes
 
-* If you're not running `ClojureScript 0.0-3255+` then don't set `cider-repl-use-pretty-printing` to `t`. This prevents the Figwheel REPL from erroring due to a lack of pprint support in ClojureScript.
+
+### cider and elisp
+
+Alternatively you can add the following function and binding to your emacs:
+```elisp
+(defun cider-figwheel-repl ()
+  (interactive)
+  (save-some-buffers)
+  (with-current-buffer (cider-current-repl-buffer)
+    (goto-char (point-max))
+    (insert "(require 'figwheel-sidecar.repl-api)
+             (figwheel-sidecar.repl-api/cljs-repl)")
+    (cider-repl-return)))
+
+(global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
+```
+
