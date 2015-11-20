@@ -42,6 +42,15 @@ When you run `lein figwheel` the `cljs_src` directory is added to `:source-paths
 (and eventually added to the classpath) in your environment for you. This is needed 
 if you have any `.clj` or `.cljc` files in the cljs source directories. 
 
+We can fix this by either setting the root level `:source-paths` like this:
+
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :source-paths ["src" "cljs_src"] ;; <--- Note classpath
+  ...
+ )
+```
 
 
 
