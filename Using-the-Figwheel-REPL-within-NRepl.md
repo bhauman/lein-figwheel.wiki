@@ -330,12 +330,10 @@ Now all we need to do is create a `dev/user.clj`:
 
 Now when you run `lein repl` this `user.clj` file will be available and you will have access to all the functions that you have defined in there.
 
-
-
-
-
-
 ### Setting up Cider
+
+[Cider](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks for Emacs!
+
 
 
 
