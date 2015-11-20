@@ -2,7 +2,7 @@
 
 > Currently being edited
 
-[nREPL](https://github.com/clojure/tools.nrepl) is a Clojure network REPL that provides a REPL server and client, along with some common APIs of use to IDEs and other tools that may need to evaluate Clojure code in remote environments.
+[nREPL](https://github.com/clojure/tools.nrepl) is a Clojure network REPL that provides a Clojure REPL server and client, along with some common APIs of use to IDEs and other tools that may need to evaluate Clojure code in remote environments.
 
 When you run `lein repl` it defaults to an nREPL repl using [reply](https://github.com/trptcolin/reply) for some terminal REPL goodness (readline support, etc).
 
