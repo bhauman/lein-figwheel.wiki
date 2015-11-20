@@ -139,7 +139,12 @@ look at launching the Figwheel REPL.
 
 ### Launching the figwheel CLJS REPL
 
+We are not ready to launch the figwheel CLJS REPL yet. In order for a 
+CLJS REPL to work over an nREPL connection we will need to install nREPL 
+middleware that intercepts the nREPL input messages and 
+evals them in a ClojureScript REPL.
 
+This is what [piggieback](https://github.com/cemerick/piggieback) does
 
 
 
