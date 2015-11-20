@@ -81,7 +81,7 @@ on your deployment goals and how you are sharing code within your project.
 
 ### Add `figwheel-sidecar` as a dependency
 
-I'm going to add `figwheel-sidecar` as a development time dependency:
+In order to access figwheel from the Clojure REPL I'm going to add `figwheel-sidecar` as a development time dependency:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
