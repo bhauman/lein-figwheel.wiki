@@ -40,7 +40,7 @@ A typical `project.clj`:
 
 When you run `lein figwheel` the `cljs_src` directory is added to `:source-paths` 
 (and eventually added to the classpath) in your environment for you. This is needed 
-if you have any `.clj` or `.cljc` files in the cljs source directories. 
+if you have any `.clj` or `.cljc` files in your `cljs` source directories. 
 
 We can fix this by either setting the root level `:source-paths` like this:
 
@@ -52,14 +52,13 @@ We can fix this by either setting the root level `:source-paths` like this:
  )
 ```
 
-or use lein profile merging to alter the `:source-paths`. this is dependent on 
-your deployment goals and how you are sharing
+or use lein profile merging to alter the `:source-paths`. 
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles {:dev {:source-paths ["cljs_src"]}
+  :profiles {:dev {:source-paths ["cljs_src"]}}
   ...
  )
 ```
@@ -67,9 +66,50 @@ your deployment goals and how you are sharing
 This is dependent on your deployment goals and how you are sharing code 
 within your project.
 
-### Simple usage with leiningen
+### Require `figwheel-sidecar`
 
+I'm going to add `figwheel-sidecar` as a development time dependency:
 
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :source-paths ["src"] 
+  :profiles 
+    {:dev {:dependencies [[figwheel-sidecar "0.5.0-1"]]
+           :source-paths ["cljs_src"] }}
+  ...
+ )
+```
+
+### Launching figwheel from nREPL
+
+At this let's test that you can launch figwheel from nREPL:
+
+In the root of your project directory (where your project.clj is) start nREPL:
+
+```
+lein repl
+```
+
+This should launch a Clojure nREPL session.
+Now at the prompt type this:
+
+```
+user> (use 'figwheel-sidecar.repl-api)
+nil
+user> (start-figwheel!)
+Figwheel: Starting server at http://localhost:3449
+Figwheel: Watching build - dev
+Compiling "resources/public/js/repler.js" from ["src"]...
+Successfully compiled "resources/public/js/repler.js" in 2.06 seconds.
+#<SystemMap>
+user> 
+```
+
+You have successfully started figwheel from nREPL!
+
+An important note about configuration.  The `(start-figwheel!)` will automatically 
+pull your configuration from the `project.clj` BUT ... **no leiningen profile merging will occur**. 
 
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
