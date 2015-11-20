@@ -164,7 +164,10 @@ Let's add piggieback nREPL middleware to our `project.clj`.
 So we added the `[com.cemerick/piggieback "0.2.1"]` to our development time dependencies and
 we added the piggieback middleware hook to our `:nrepl-middleware`.
 
-Now we have everything we need to use Figwheel from nREPL.
+
+### Start Figwheel REPL within nREPL
+
+Now we have everything we need to use the Figwheel REPL from nREPL.
 
 
 To check that this is working launch nREPL again from lein:
@@ -212,28 +215,6 @@ open your application in the browser before the `cljs.user>` prompt will appear.
 Hopefully this is all working for you. Please remember that using figwheel withing nREPL is
 still considered advanced level stuff.  If you are still new to Figwheel and CLJS development 
 this is probably not the place to start.   
-
-Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
-```
-:figwheel {
- :nrepl-port 7888
-}
-```
-
-Adding the `:nrepl-port` to the config will cause figwheel to start an 
-nREPL server into the running Figwheel process. As of Figwheel 0.4.0, neither the piggieback or cider middleware are included.
-
-In order to include the piggieback middleware, modify your project.clj as shown in the installation instructions at https://github.com/cemerick/piggieback
-
-Then run `lein figwheel` to start the nrepl server.
-
-### Connect to nREPL
-
-Next connect to the nREPL server with your editor or some other nREPL client:
-In Emacs this is: M-x cider-connect
-
-Once you are connected to nREPL server you can start a Figwheel CLJS REPL 
-into your running CLJS application.
 
 ### Start Figwheel REPL within nREPL
 ```
