@@ -106,10 +106,11 @@ Successfully compiled "resources/public/js/repler.js" in 2.06 seconds.
 user> 
 ```
 
-You have successfully started figwheel from nREPL!
+You have successfully started figwheel within an nREPL session!
 
 An important note about configuration.  The `(start-figwheel!)` will automatically 
-pull your configuration from the `project.clj` BUT ... **no leiningen profile merging will occur**. 
+pull your configuration from the `project.clj` BUT ... **no leiningen profile merging will occur** 
+(this is because we are reading it raw from the `project.clj` file).
 
 
 Add an `:nrepl-port` to the `:figwheel` config in your `project.clj`
