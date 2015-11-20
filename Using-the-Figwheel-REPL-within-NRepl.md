@@ -359,7 +359,7 @@ Above we added the `cider/cider-nrepl` leiningen plugin.
 
 Next we will want to connect to this from Emacs you must already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
 
-First (install the Cider Emacs package)[https://github.com/clojure-emacs/cider#installation-via-packageel]:
+First [install the Cider Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
 
 ```
 M-x package-install [RET] cider [RET]
