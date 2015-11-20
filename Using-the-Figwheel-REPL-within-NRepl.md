@@ -52,7 +52,20 @@ We can fix this by either setting the root level `:source-paths` like this:
  )
 ```
 
+or use lein profile merging to alter the `:source-paths`. this is dependent on 
+your deployment goals and how you are sharing
 
+```
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :source-paths ["src"] 
+  :profiles {:dev {:source-paths ["cljs_src"]}
+  ...
+ )
+```
+
+This is dependent on your deployment goals and how you are sharing code 
+within your project.
 
 ### Simple usage with leiningen
 
