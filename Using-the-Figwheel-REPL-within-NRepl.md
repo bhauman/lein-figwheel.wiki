@@ -94,7 +94,7 @@ I'm going to add `figwheel-sidecar` as a development time dependency:
 
 ### Launching figwheel from nREPL
 
-At this point let's test and see that you can launch figwheel from nREPL:
+Let's test and see that you can launch a figwheel process in nREPL.
 
 In the root of your project directory (where your project.clj is) start nREPL:
 
@@ -119,11 +119,11 @@ user>
 
 You have successfully started figwheel within an nREPL session!
 
-An important note about configuration.  The `(start-figwheel!)` will automatically 
+An important note about configuration:  The `(start-figwheel!)` call will automatically 
 pull your configuration from the `project.clj` BUT ... **no leiningen profile merging will occur** 
 (this is because we are reading it raw from the `project.clj` file).
 
-You can pass the configuration straight into the `figwheel-sidecar.repl-api/start-figwheel!` function if you prefer:
+You can pass a configuration straight into the `figwheel-sidecar.repl-api/start-figwheel!` function if you prefer:
 
 ```
 user> (def figwheel-config
