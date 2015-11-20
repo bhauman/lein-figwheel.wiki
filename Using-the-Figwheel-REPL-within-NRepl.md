@@ -38,6 +38,9 @@ A typical `project.clj`:
                            :output-dir "resources/public/js/out" }}]})
 ```
 
+When you run `lein figwheel` the `cljs_src` directory is added to `:source-paths` 
+(and eventually added to the classpath) in your environment for you. This is needed 
+if you have any `.clj` or `.cljc` files in the cljs source directories. 
 
 
 
