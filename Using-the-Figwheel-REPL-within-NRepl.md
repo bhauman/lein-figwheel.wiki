@@ -66,7 +66,7 @@ or use lein profile merging to alter the `:source-paths`.
 This is dependent on your deployment goals and how you are sharing code 
 within your project.
 
-### Require `figwheel-sidecar`
+### Add `figwheel-sidecar` as a dependency
 
 I'm going to add `figwheel-sidecar` as a development time dependency:
 
