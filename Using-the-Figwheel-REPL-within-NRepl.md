@@ -10,6 +10,8 @@ The current default for connecting to a Clojure process remotely is nREPL. This 
 
 In the past it has been very challenging to get a ClojureScript/Figwheel REPL up and running over a nREPL connection.  This has changed recently as new versions of leiningen and figwheel have enabled this to work with much less configuration.
 
+Even though this has recently become easier, you should still consider setting up a workflow that includes nREPL as an advanced undertaking as it requires a lot of contextual knowledge of the Clojure environment if something goes wrong.
+
 ### Requirements
 
 You must be using leiningen 2.5.3 or later. 
