@@ -419,8 +419,7 @@ Alternatively you can add the following function and binding to your emacs:
     (insert "(require 'figwheel-sidecar.repl-api)
              (figwheel-sidecar.repl-api/start-figwheel!) ; idempotent
              (figwheel-sidecar.repl-api/cljs-repl)")
-    (cider-repl-return)
-    (run-at-time "1 sec" nil #'cider-repl-set-ns (cider-current-ns))))
+    (cider-repl-return)))
 
 (global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
 ```
