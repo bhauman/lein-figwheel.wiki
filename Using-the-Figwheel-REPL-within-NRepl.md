@@ -192,7 +192,7 @@ lein repl
 and at the prompt try this:
 
 ```
-user> (use 'figwheel-sidecare.repl-api)
+user> (use 'figwheel-sidecar.repl-api)
 nil
 user> (start-figwheel!)
 Figwheel: Starting server at http://localhost:3449
