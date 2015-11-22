@@ -1,6 +1,6 @@
 ### Inf-clojure
 
-[inf-clojure](https://github.com/clojure-emacs/inf-clojure) allows you to interact with a terminal Clojure/ClojureScript REPL directly. The main advantage of using `inf-clojure` is that you have extremely simple access to a Clojure(Script) REPL from Emacs and can skip the complexity involved in getting nREPL to work for Clojure and ClojureScript.
+[inf-clojure](https://github.com/clojure-emacs/inf-clojure) allows you to interact with a terminal Clojure/ClojureScript REPL directly within Emacs. This enables you to ship code from your buffer to the ClojureScript REPL for evaluation and much more.  The main advantage of using `inf-clojure` is that you have extremely simple direct access to a Clojure(Script) REPL from Emacs and can skip the complexity and configuration involved in getting nREPL to work for ClojureScript.
 
 Assuming you have already installed [`clojure-mode`](https://github.com/clojure-emacs/clojure-mode), run `M-x package-list-packages` and install [`inf-clojure`](https://github.com/clojure-emacs/inf-clojure).
 
