@@ -1,4 +1,4 @@
-Assuming you already have `clojure-mode`, run `M-x package-list-packages` and install `inf-clojure`.
+Assuming you have already installed [`clojure-mode`](https://github.com/clojure-emacs/clojure-mode), run `M-x package-list-packages` and install `inf-clojure`.
 
 Edit your `.emacs` or `init.el` and add a function like the following:
 ```elisp
