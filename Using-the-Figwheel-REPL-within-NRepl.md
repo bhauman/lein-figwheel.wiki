@@ -12,6 +12,12 @@ Even though this has recently become easier, you should still consider setting u
 
 It's important to note that when you run `lein repl` it defaults to an nREPL based session.
 
+### New Abilities
+
+The `lein figwheel` is capable of launching an nREPL server that your tooling can connect to by using the `:repl-port` configuration parameter.  This is not the strategy recommended below. 
+
+I am now recommending that you forgo using `lein figwheel` and instead run `lein repl` or `cider-jack-in` and launch figwheel from the Clojure REPL.  This will allow you to reuse all of your `project.clj`'s nrepl configuration. 
+
 ### Requirements
 
 You must be using leiningen 2.5.3 or later. 
