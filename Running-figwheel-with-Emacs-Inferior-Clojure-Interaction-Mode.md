@@ -25,11 +25,6 @@ You are done!
 
 # Launching from a Clojure Process
 
-> These instructions are for advanced users and can stand to be clarified a bit.
-> Please don't attempt this unless you have a bunch of experience with the stack.
-
-If you are using the JAR in your current directory:
-
 Create a `script/repl.clj` with the following contents:
 
 ```clojure
