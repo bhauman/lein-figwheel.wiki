@@ -430,24 +430,6 @@ Alternatively you can add the following function and binding to your emacs:
 (global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
 ```
 
-#### Connecting to the Figwheel process with an nREPL client
-
-Leveraging the figwheel process for an nREPL connection can help in several ways:
-
-* reduce the number of JVM processes that are running on your machine
-* allows one to work on your server code interactively if you are using figwheel's `:ring-handler` option
-* allows you to work on `figwheel-sidecar` code interactively
-* boot a ClojureScript REPL over the nREPL connection (not currently reccomended)
-
-To have figwheel launch an nREPL server you will need to add the `:nrepl-port` option to the
-`:figwheel` config in your `project.clj`
-```
-:figwheel {
- ;; Start an nREPL server into the running figwheel process
- :nrepl-port 7888
-}
-```
-
 # The old way of connecting to nREPL:
 
 Everything below here refers to a deprecated way of connecting to a process running Figwheel with nREPL.
