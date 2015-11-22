@@ -430,3 +430,111 @@ Alternatively you can add the following function and binding to your emacs:
 (global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
 ```
 
+#### Connecting to the Figwheel process with an nREPL client
+
+Leveraging the figwheel process for an nREPL connection can help in several ways:
+
+* reduce the number of JVM processes that are running on your machine
+* allows one to work on your server code interactively if you are using figwheel's `:ring-handler` option
+* allows you to work on `figwheel-sidecar` code interactively
+* boot a ClojureScript REPL over the nREPL connection (not currently reccomended)
+
+To have figwheel launch an nREPL server you will need to add the `:nrepl-port` option to the
+`:figwheel` config in your `project.clj`
+```
+:figwheel {
+ ;; Start an nREPL server into the running figwheel process
+ :nrepl-port 7888
+}
+```
+
+# The old way of connecting to nREPL:
+
+Everything below here refers to a deprecated way of connecting to a process running Figwheel with nREPL.
+
+I feel this is vastly inferior to the method described above but it has the advantage that you can get everything up and running quickly by simply configuring your `project.clj` and running `lein figwheel`.
+
+> This way of connecting to nREPL will be deprecated in the future.
+
+### Connecting to the Figwheel process started by `lein figwheel`
+
+Figwheel can launch an nREPL server so that you can remotely connect to the Clojure process in which it is running. 
+
+To have figwheel launch an nREPL server you will need to add the `:nrepl-port` option to the
+`:figwheel` config in your `project.clj`
+```
+:figwheel {
+ ;; Start an nREPL server into the running figwheel process
+ :nrepl-port 7888
+}
+```
+
+### Cider middleware 
+
+You can configure the middleware to load by adding the `:nrepl-middleware`
+option to the `:figwheel` config in `project.clj`
+```
+:figwheel {
+  ;; Start an nREPL server into the running figwheel process
+  :nrepl-port 7888
+  
+  ;; Load CIDER, refactor-nrepl and piggieback middleware
+  :nrepl-middleware ["cider.nrepl/cider-middleware"
+                     "refactor-nrepl.middleware/wrap-refactor"
+                     "cemerick.piggieback/wrap-cljs-repl"]
+}
+```
+
+You will need to make sure that the specified middleware is available
+on your classpath. So make sure its included in `:depedencies`,
+`:plugins` etc of your `project.clj`.
+
+Specifying `:nrepl-middleware` will override the default inclusion of
+Piggieback middleware so make sure you add the Piggieback middleware
+as well.
+
+IF you want to run the nREPL without any middleware you can just
+provide an empty vector.
+```
+:nrepl-middleware []
+```
+
+Now when you start figwheel `lein figwheel` the nREPL server will be
+started with your preferred middleware.
+
+##### Piggieback, nREPL support for the CLJS REPL
+
+If you want to use the CLJS REPL over an nREPL connection you are
+going to need [Piggieback](https://github.com/cemerick/piggieback)
+
+As of version **0.4.0** figwheel no longer has a hard dependency on
+Piggieback. It will still try to load the Piggieback repl when you have
+an nREPL connection open, but if it isn't available it will start the
+default cljs repl.
+
+If you want to use Piggieback you'll need to add the dependency to your
+project yourself.
+
+*Note: because of the changes, figwheel no longer needs Piggieback 0.1.5.*
+*You can use either Piggieback 0.1.5 or 0.2.1+.*
+
+Example: `[com.cemerick/piggieback "0.2.1"]`
+
+Please see the piggieback
+[readme](https://github.com/cemerick/piggieback)
+
+## Starting a Figwheel ClojureScript REPL from nREPL
+
+Once you are connected to an nREPL server in the Figwheel process with
+Piggieback middleware you can start the Figwheel ClojureScript REPL
+like so:
+
+```clojure
+(use 'figwheel-sidecar.repl-api)
+(cljs-repl)
+```
+
+Again, this will only work if you are connected to a process where the
+Fighweel server code is running.
+
+The above incantation will also work if you are not using nREPL.
