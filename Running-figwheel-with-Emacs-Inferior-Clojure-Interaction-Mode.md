@@ -52,7 +52,7 @@ Edit your `.emacs` or `init.el` and add a function like the following if you are
 Open your ClojureScript file and run `M-x figwheel-repl`. You'll get a new buffer with the REPL.
 
 
-## Resources
+### Resources
 
 * [`clojure-mode`](https://github.com/clojure-emacs/clojure-mode)
 * [`inf-clojure`](https://github.com/clojure-emacs/inf-clojure)
