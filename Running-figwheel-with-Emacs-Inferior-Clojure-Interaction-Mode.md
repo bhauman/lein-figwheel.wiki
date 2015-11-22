@@ -54,5 +54,5 @@ Open your ClojureScript file and run `M-x figwheel-repl`. You'll get a new buffe
 
 ## Resources
 
-[`clojure-mode`](https://github.com/clojure-emacs/clojure-mode)
-[`inf-clojure`](https://github.com/clojure-emacs/inf-clojure)
+* [`clojure-mode`](https://github.com/clojure-emacs/clojure-mode)
+* [`inf-clojure`](https://github.com/clojure-emacs/inf-clojure)
