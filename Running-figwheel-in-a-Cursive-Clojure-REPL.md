@@ -1,7 +1,7 @@
 This has been tested with the following versions (but may work with
 other versions as well):
 
-* `figwheel-sidecar "054.0"`
+* `figwheel-sidecar "0.5.0"`
 * `cursive clojure 0.1.62`
 * `clojure 1.7.0`
 * `clojurescript 1.7.122`
