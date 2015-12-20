@@ -51,6 +51,9 @@ following:
 (start-figwheel!) ;; <-- fetches configuration 
 (cljs-repl)
 ```
+
+Don't forget to add the `script` folder to `:source-paths` in project.clj if it's not there already.
+
 *note: leiningen profile merging won't occur when fetching config from project.clj*
 
 ### Create a `clojure.main` Cursive REPL Configuration
