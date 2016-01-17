@@ -337,14 +337,14 @@ Now all we need to do is create a `dev/user.clj`:
 Now when you run `lein repl` this `user.clj` file will be available and you will have access to all the functions that you have defined in there.
 
 
-### Setting up Cider
+### Setting up CIDER
 
 > **Super Advanced**
 
 Please see the excellent Brave and True guide on setting up [Emacs for Clojure](http://www.braveclojure.com/basic-emacs/) 
 
-Once you have nREPL working you may want to try and set up Cider.
-[Cider](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks for Emacs!
+Once you have nREPL working you may want to try and set up CIDER.
+[CIDER](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks for Emacs!
 
 First you will need to include the Cider nREPL middleware in your `project.clj`:
 
@@ -355,7 +355,7 @@ First you will need to include the Cider nREPL middleware in your `project.clj`:
     {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
                           [figwheel-sidecar "0.5.0-1"]]
            :source-paths ["cljs_src" "dev"] }
-     :repl { :plugins [[cider/cider-nrepl "0.9.1"]] }} ; <-- Note this
+     :repl { :plugins [[cider/cider-nrepl "0.10.1"]] }} ; <-- Note this
   :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
   ...
  )
@@ -365,14 +365,14 @@ Above we added the `cider/cider-nrepl` leiningen plugin.
 
 Next we will want to connect to this from Emacs you must already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
 
-First [install the Cider Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
+First [install the CIDER Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
 
 ```
 M-x package-install [RET] cider [RET]
 ```  
 
 Now in Emacs just put your cursor in a `.clj` or `.cljs` buffer that is part of the project you are configuring. Once there type `M-x cider-jack-in` this will automatically call `lein nrepl`
-under the hood and then connect a repl to it. 
+under the hood and then connect a REPL to it. 
 
 If this all succeeds you will see a Clojure REPL in an Emacs buffer. You can now start figwheel as before but inside Emacs
 
@@ -413,9 +413,10 @@ Now with your cursor in a `.cljs` file that is part of your project you can use
 
 
 
-### cider and elisp
+### CIDER and Emacs Lisp
 
-Alternatively you can add the following function and binding to your emacs:
+Alternatively you can add the following function and binding to your Emacs config:
+
 ```elisp
 (defun cider-figwheel-repl ()
   (interactive)
@@ -427,7 +428,7 @@ Alternatively you can add the following function and binding to your emacs:
              (figwheel-sidecar.repl-api/cljs-repl)")
     (cider-repl-return)))
 
-(global-set-key (kbd "C-c C-f") 'cider-figwheel-repl)
+(global-set-key (kbd "C-c C-f") #'cider-figwheel-repl)
 ```
 
 # The old way of connecting to nREPL:
