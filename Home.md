@@ -5,6 +5,7 @@
 * [[Running figwheel with Emacs Inferior Clojure Interaction Mode]]
 * [[Using the Figwheel REPL within nREPL]]
 * [[Node.js development with figwheel]]
+* [[Running figwheel with LightTable]]
 
 ## Scripting
 
