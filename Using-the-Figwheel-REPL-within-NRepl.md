@@ -32,11 +32,6 @@ A typical `project.clj` for a figwheel project:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
-  :description "FIXME: write this!"
-  :url "http://example.com/FIXME"
-  :license {:name "Eclipse Public License"
-            :url "http://www.eclipse.org/legal/epl-v10.html"}
-
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.170"]]
 
@@ -92,9 +87,8 @@ In order to access figwheel from the Clojure REPL, we need to add `figwheel-side
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles 
-    {:dev {:dependencies [[figwheel-sidecar "0.5.0-1"]]
-           :source-paths ["cljs_src"] }}
+  :profiles {:dev {:dependencies [[figwheel-sidecar "0.5.0-1"]]
+                   :source-paths ["cljs_src"] }}
   ...
  )
 ```
@@ -168,10 +162,9 @@ For that, we need to add [piggieback nREPL middleware](https://github.com/cemeri
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles 
-    {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"] <-- Note
-                          [figwheel-sidecar "0.5.0-1"]]
-           :source-paths ["cljs_src"] }}
+  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"] <-- Note
+                                  [figwheel-sidecar "0.5.0-1"]]
+                   :source-paths ["cljs_src"] }}
   :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]} <-- Note
   ...
  )
@@ -300,10 +293,9 @@ First, let's add the "dev" source path that is only available at development tim
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles 
-    {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
-                          [figwheel-sidecar "0.5.0-1"]]
-           :source-paths ["cljs_src" "dev"] }} ;; <-- Note the addition of "dev"
+  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
+                                  [figwheel-sidecar "0.5.0-1"]]
+                   :source-paths ["cljs_src" "dev"] }} ;; <-- Note the addition of "dev"
   :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
   ...
  )
@@ -324,25 +316,23 @@ Now all we need to do is create `dev/user.clj`:
 
 After this, when you run `lein repl`, the `user.clj` file will be loaded and you will have access to all the functions that you have defined in there.
 
-### Setting up Emacs/CIDER
+# Integration with Emacs/CIDER
 
 > **Super Advanced**
 
-Please see the excellent Brave and True guide on setting up [Emacs for Clojure](http://www.braveclojure.com/basic-emacs/) 
+Once you have nREPL working, you may want integrate this setup with Emacs via CIDER. [CIDER](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks.
 
-Once you have nREPL working you may want to try and set up CIDER.
-[CIDER](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks for Emacs!
+Please see the excellent Brave and True guide on setting up [Emacs for Clojure](http://www.braveclojure.com/basic-emacs/)
 
 First, you need to include the Cider nREPL middleware leiningen plugin in your `project.clj`:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
   ...
-  :profiles 
-    {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
-                          [figwheel-sidecar "0.5.0-1"]]
-           :source-paths ["cljs_src" "dev"] }
-     :repl { :plugins [[cider/cider-nrepl "0.10.1"]] }} ; <-- Note this
+  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
+                                 [figwheel-sidecar "0.5.0-1"]]
+                   :source-paths ["cljs_src" "dev"] }
+             :repl {:plugins [[cider/cider-nrepl "0.10.1"]] }} ; <-- Note this
   :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
   ...
  )
@@ -350,7 +340,7 @@ First, you need to include the Cider nREPL middleware leiningen plugin in your `
 
 Next, in order to connect to this from Emacs, you need to already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
 
-First [install the CIDER Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
+Then [install the CIDER Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
 
 ```
 M-x package-install [RET] cider [RET]
@@ -392,10 +382,7 @@ To quit, type: :cljs/quit
 cljs.user>
 ```
 
-Now with your cursor in a `.cljs` file that is part of your project you can use
-
-`C-x C-e` Evaluate the form preceding point and display the result in the echo area.
-
+Now with your cursor in a `.cljs` file that is part of your project you can use `C-x C-e` to evaluate the form preceding point and display the result in the echo area.
 
 
 ### Optional Emacs/CIDER keybinding
