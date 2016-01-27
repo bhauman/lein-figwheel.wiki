@@ -4,7 +4,7 @@
 
 [nREPL](https://github.com/clojure/tools.nrepl) is a Clojure network REPL that provides a Clojure REPL server and client, along with some common APIs of use to IDEs and other tools that may need to evaluate Clojure code in remote environments.
 
-The current default for connecting to a Clojure process remotely is nREPL. This is likely to change in the near future with the new [Socket REPL support](http://dev.clojure.org/display/design/Socket+Server+REPL) in Clojure 1.8.  Until then nREPL continues to be the standard.
+The current default for connecting to a Clojure process remotely is nREPL. This is likely to change in the near future with the new [Socket REPL support](http://dev.clojure.org/display/design/Socket+Server+REPL) in Clojure 1.8.  Until then, nREPL continues to be the standard.
 
 In the past it has been very challenging to get a ClojureScript/Figwheel REPL up and running over a nREPL connection.  This has changed recently as new versions of leiningen and Figwheel have enabled this to work with much less configuration.
 
@@ -16,17 +16,16 @@ It's important to note that when you run `lein repl` it defaults to an nREPL bas
 
 The `lein figwheel` is capable of launching an nREPL server that your tooling can connect to by using the `:repl-port` configuration parameter.  This is **not** the strategy recommended below. 
 
-I am now recommending that you forgo using `lein figwheel` and instead run `lein repl` or `cider-jack-in` and then launch figwheel from the Clojure nREPL session.  This will allow you to reuse all of your `project.clj`'s nrepl configuration.
+I am now recommending that you forgo using `lein figwheel` and instead run `lein repl` and then launch figwheel from the Clojure nREPL session.  This will allow you to reuse all of your `project.clj`'s nrepl configuration.
 
 ### Requirements
 
-You must be using leiningen 2.5.3 or later. 
-You must also be using `figwheel-sidecar 0.5.0` or later.
+`leiningen 2.5.3` or later and `figwheel-sidecar 0.5.0` or later.
 
 ### First the classpath
 
 If you don't use `lein cljsbuild` or `lein figwheel` to start your compile 
-process it is quite likely that your classpath is missing your ClojureScript 
+process, it is quite likely that your classpath is missing your ClojureScript 
 source paths.
 
 A typical `project.clj` for a figwheel project:
@@ -58,7 +57,7 @@ A typical `project.clj` for a figwheel project:
 ```
 
 When you run `lein figwheel` the `cljs_src` directory is added to `:source-paths` 
-(and eventually added to the classpath) in your environment for you. This is needed 
+(and eventually added to the classpath) of your environment. This is needed 
 if you have any `.clj` or `.cljc` files in your `cljs` source directories. When you are not using `lein figwheel` or `lein cljbuild` but starting figwheel from `lein repl`, as we will be below, your classpath might not be correct.
  
 We can fix this by either setting the root level `:source-paths` like this:
@@ -82,12 +81,12 @@ or use lein profile merging to alter the `:source-paths`.
  )
 ```
 
-How you fix the classpath to include your ClojureScript source paths is dependent 
+The way chosen to fix the classpath to include your ClojureScript source paths is dependent 
 on your deployment goals and how you are sharing code within your project.
 
 ### Add `figwheel-sidecar` as a dependency
 
-In order to access figwheel from the Clojure REPL I'm going to add `figwheel-sidecar` as a development time dependency:
+In order to access figwheel from the Clojure REPL, we need to add `figwheel-sidecar` as a development time dependency:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
@@ -100,11 +99,11 @@ In order to access figwheel from the Clojure REPL I'm going to add `figwheel-sid
  )
 ```
 
-### Launching figwheel from nREPL
+### Launching Figwheel from nREPL
 
 Let's test and see that you can launch a figwheel process in nREPL.
 
-In the root of your project directory (where your project.clj is) start nREPL:
+In the root of the project directory (where project.clj is located) start nREPL:
 
 ```
 lein repl
@@ -163,9 +162,7 @@ CLJS REPL to work over an nREPL connection we will need to install nREPL
 middleware that intercepts the nREPL input messages and 
 evals them in a ClojureScript REPL.
 
-This is what [piggieback](https://github.com/cemerick/piggieback) does.
-
-Let's add piggieback nREPL middleware to our `project.clj`.
+For that, we need to add [piggieback nREPL middleware](https://github.com/cemerick/piggieback) to our `project.clj` as dependency and nrepl-middleware:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
@@ -180,16 +177,12 @@ Let's add piggieback nREPL middleware to our `project.clj`.
  )
 ```
 
-So we added the `[com.cemerick/piggieback "0.2.1"]` to our development time dependencies and
-we added the piggieback middleware hook to our `:nrepl-middleware`.
-
-
 ### Start Figwheel REPL within nREPL
 
 Now we have everything we need to use the Figwheel REPL from nREPL.
 
 
-To check that this is working launch nREPL again from lein:
+To verify that this is working launch nREPL again from lein:
 
 ```
 lein repl
@@ -231,9 +224,7 @@ cljs.user>
 Note that you will have to have figwheel setup correctly and will have to
 open your application in the browser before the `cljs.user>` prompt will appear.
 
-Hopefully this is all working for you. Please remember that using figwheel withing nREPL is
-still considered advanced level stuff.  If you are still new to Figwheel and CLJS development 
-this is probably not the place to start.   
+Please remember that using figwheel withing nREPL is still considered advanced level setup. If you are still new to Figwheel and CLJS development, this is probably not the place to start.   
 
 ### Figwheel system api available in nREPL 
 
@@ -299,12 +290,11 @@ figwheel-sidecar.repl-api/api-help
 
 So all these functions are available within the Clojure nREPL for your convenience.
 
-### Taking advantage of the `user.clj` 
+### Helper functions in `user.clj` 
 
-When you start a Clojure process it looks for a `user.clj` on your classpath and loads it. You can take advantage of this to have some helper functions available to you when you connect to your nREPL environment.
+When you start a Clojure process, it looks for a `user.clj` on your classpath and loads it. You can use this to have some helper functions available to you when you connect to your nREPL environment.
 
-First let's add a source path that is only see at development time.
-
+First, let's add the "dev" source path that is only available at development time:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
@@ -319,9 +309,7 @@ First let's add a source path that is only see at development time.
  )
 ```
 
-So now the `dev` directory will only be on the classpath at development time.  
-
-Now all we need to do is create a `dev/user.clj`:
+Now all we need to do is create `dev/user.clj`:
 
 ```
 (ns user
@@ -334,10 +322,9 @@ Now all we need to do is create a `dev/user.clj`:
 (defn cljs [] (ra/cljs-repl "dev"))
 ```
 
-Now when you run `lein repl` this `user.clj` file will be available and you will have access to all the functions that you have defined in there.
+After this, when you run `lein repl`, the `user.clj` file will be loaded and you will have access to all the functions that you have defined in there.
 
-
-### Setting up CIDER
+### Setting up Emacs/CIDER
 
 > **Super Advanced**
 
@@ -346,7 +333,7 @@ Please see the excellent Brave and True guide on setting up [Emacs for Clojure](
 Once you have nREPL working you may want to try and set up CIDER.
 [CIDER](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks for Emacs!
 
-First you will need to include the Cider nREPL middleware in your `project.clj`:
+First, you need to include the Cider nREPL middleware leiningen plugin in your `project.clj`:
 
 ```
 (defproject repler "0.1.0-SNAPSHOT"
@@ -361,9 +348,7 @@ First you will need to include the Cider nREPL middleware in your `project.clj`:
  )
 ```
 
-Above we added the `cider/cider-nrepl` leiningen plugin.
-
-Next we will want to connect to this from Emacs you must already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
+Next, in order to connect to this from Emacs, you need to already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
 
 First [install the CIDER Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
 
@@ -371,10 +356,10 @@ First [install the CIDER Emacs package](https://github.com/clojure-emacs/cider#i
 M-x package-install [RET] cider [RET]
 ```  
 
-Now in Emacs just put your cursor in a `.clj` or `.cljs` buffer that is part of the project you are configuring. Once there type `M-x cider-jack-in` this will automatically call `lein nrepl`
+Now in Emacs, just put your cursor in a `.clj` or `.cljs` buffer that is part of the project you are configuring. Once there, type `M-x cider-jack-in`, which will automatically call `lein nrepl`
 under the hood and then connect a REPL to it. 
 
-If this all succeeds you will see a Clojure REPL in an Emacs buffer. You can now start figwheel as before but inside Emacs
+If this all succeeds, you will see a Clojure REPL in an Emacs buffer. You can now start figwheel as before but inside Emacs:
 
 ```
 user> (use 'figwheel-sidecar.repl-api)
@@ -413,7 +398,7 @@ Now with your cursor in a `.cljs` file that is part of your project you can use
 
 
 
-### CIDER and Emacs Lisp
+### Optional Emacs/CIDER keybinding
 
 Alternatively you can add the following function and binding to your Emacs config:
 
@@ -503,14 +488,13 @@ project yourself.
 
 Example: `[com.cemerick/piggieback "0.2.1"]`
 
-Please see the piggieback
-[readme](https://github.com/cemerick/piggieback)
+Please see the piggieback [readme](https://github.com/cemerick/piggieback)
 
 ## Starting a Figwheel ClojureScript REPL from nREPL
 
 Once you are connected to an nREPL server in the Figwheel process with
-Piggieback middleware you can start the Figwheel ClojureScript REPL
-like so:
+Piggieback middleware, you can start the Figwheel ClojureScript REPL
+like this:
 
 ```clojure
 (use 'figwheel-sidecar.repl-api)
