@@ -13,7 +13,7 @@ Edit your `.emacs` or `init.el` and add a function like the following:
 (add-hook 'clojure-mode-hook #'inf-clojure-minor-mode)
 ```
 
-Restart Emacs!
+Restart Emacs (or evaluate the forms above with `C-x C-e`)!
 
 Open your ClojureScript file and run `M-x figwheel-repl`. You'll get a new buffer with the REPL. Switch back to your file. 
 
