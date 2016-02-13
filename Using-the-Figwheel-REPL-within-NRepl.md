@@ -43,7 +43,7 @@ A typical `project.clj` for a figwheel project:
 
   :cljsbuild {:builds
               [{:id "dev"
-                :source-paths ["cljs_src"] <--- note this isn't in source-paths above
+                :source-paths ["cljs_src"] ;;<--- note this isn't in source-paths above
                 :figwheel true
                 :compiler {:main repler.core
                            :asset-path "js/out"
