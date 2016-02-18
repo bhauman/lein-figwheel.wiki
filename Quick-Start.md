@@ -361,7 +361,7 @@ Now you need to change your build config to output your compiled ClojureScript t
                  [org.clojure/clojurescript "1.7.170"]
                  [sablono "0.3.6"]]
   :plugins [[lein-figwheel "0.5.0-1"]]
-  :clean-targets [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
+  :clean-targets ^{:protect false} [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
