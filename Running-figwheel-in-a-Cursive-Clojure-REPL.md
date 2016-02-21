@@ -24,8 +24,11 @@ This will create a figwheel project called `figwheel-test` based
 on the `figwheel` template.
 
 `cd` into your project's newly created dir and in the
-`project.clj` **remove `lein-figwheel` from `:plugins`**. Change
-your `:dependencies` to include `figwheel-sidecar`:
+`project.clj` **remove `lein-figwheel` from `:plugins`**.
+You'll get a `clojure.lang.ArityException` if there are any
+`lein-figwheel` left in your project.
+
+Change your `:dependencies` to include `figwheel-sidecar`:
 
 Your `:dependencies` and `:plugins` should look like the following:
 
@@ -114,4 +117,3 @@ Next, add the `:open-file-command` option to the root level `:figwheel` configur
   :figwheel {:open-file-command "open-in-intellij"}
   ...)
 ```
-
