@@ -96,6 +96,7 @@ Prompt will show when figwheel connects to your application
 Type `:cljs/quit` to stop the ClojureScript REPL
 ```
 
+If you don't see the output above try invalidating IDEA's caches and restarting (File -> Invalidate Caches/Restart). This clears out any residule classpath meta-data. After it complete try starting your REPL again. 
 
 ### Opening Files in IntelliJ (optional)
 
