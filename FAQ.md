@@ -15,3 +15,12 @@ If you need to access the Figwheel websocket over HTTPS please use a proxy like 
       :figwheel {:websocket-url "wss://localhost:443/figwheel-ws"}
       ...]}
 ```
+
+### How do I create my own server?
+
+[Ring](https://github.com/ring-clojure/ring) is the defacto protocol for Clojure HTTP servers.  
+
+[lein-ring](https://github.com/weavejester/lein-ring) is a convenient lein plugin to get your server up and running.
+
+[compojure](https://github.com/weavejester/compojure) is a popular Clojure routing library.
+
