@@ -9,7 +9,9 @@ It is in no way necessary to use Figwheel's static file server in order to use F
 If you need to access the Figwheel websocket over HTTPS please use a proxy like https://github.com/jugyo/tunnels and then set the builds `:websocket-url` to `"wss://localhost:443/figwheel-ws"`.
 
 ```
-:cljsbuild {:builds [{:id           "dev"
-                      :figwheel     {:websocket-url "wss://localhost:443/figwheel-ws"}
-                      ...]}
+:cljsbuild 
+  {:builds 
+    [{:id "dev"
+      :figwheel {:websocket-url "wss://localhost:443/figwheel-ws"}
+      ...]}
 ```
