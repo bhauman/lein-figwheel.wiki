@@ -6,6 +6,8 @@ other versions as well):
 * `clojure 1.7.0`
 * `clojurescript 1.7.122`
 
+However, it breaks [checkout dependencies](https://github.com/technomancy/leiningen/blob/master/doc/TUTORIAL.md#checkout-dependencies), so beware if you rely on them!
+
 ### Overview
 
 These are the steps you need to take to get a ClojureScript figwheel
