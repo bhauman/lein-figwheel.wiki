@@ -333,7 +333,8 @@ Then [install the latest stable CIDER Emacs package](https://github.com/clojure-
 First add the following to your `~/.emacs.el` or `~/.emacs.d/init.el` file, to ensure you're using MELPA Stable
 
 ```elisp
-(add-to-list 'package-archives '("melpa-stable" . "http://melpa-stable.milkbox.net/packages/") t)
+(add-to-list 'package-archives 
+   '("melpa-stable" . "http://melpa-stable.milkbox.net/packages/") t)
 (package-initialize) ; Make sure you don't run this more than once!
 ```
 
