@@ -353,6 +353,7 @@ You'll first want to make sure that you've got `piggieback` and `figwheel-sideca
   ...
   :source-paths ["src"] 
   :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
+                                  [org.clojure/tools.nrepl "0.2.11"]
                                   [figwheel-sidecar "0.5.2"]]}}
   ...
  )
