@@ -346,7 +346,7 @@ M-x package-install [RET] cider [RET]
 
 This should install the latest stable CIDER version, which is **0.12.0**
 
-You'll first want to make sure that you've got `piggieback` and `figwheel-sidecar` in your `project.clj`:
+You'll first want to make sure that you've got `piggieback` and `figwheel-sidecar` dependencies in your `project.clj`:
 
 ```clojure
 (defproject repler "0.1.0-SNAPSHOT"
@@ -358,7 +358,7 @@ You'll first want to make sure that you've got `piggieback` and `figwheel-sideca
  )
 ```
 
-Next, you need to change how CIDER starts a `cljs-lein-repl`. This can be done by editing your `~/.emacs.el` or `~/.emacs.d/init.el` file, by setting plugin and dependency variables CIDER uses:
+Next, you need to change how CIDER starts a `cljs-lein-repl`. This can be done by editing your `~/.emacs.el` or `~/.emacs.d/init.el` file:
 
 ```elisp
 ;; ~/.emacs.el or ~/.emacs.d/init.el
