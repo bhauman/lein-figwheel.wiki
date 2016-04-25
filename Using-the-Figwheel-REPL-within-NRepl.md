@@ -346,7 +346,19 @@ M-x package-install [RET] cider [RET]
 
 This should install the latest stable CIDER version, which is **0.12.0**
 
-Next, you need to include the CIDER nREPL middleware for figwheel. This can be done by editing your `~/.emacs.el` or `~/.emacs.d/init.el` file, by setting plugin and dependency variables CIDER uses:
+You'll first want to make sure that you've got `piggieback` and `figwheel-sidecar` in your `project.clj`:
+
+```clojure
+(defproject repler "0.1.0-SNAPSHOT"
+  ...
+  :source-paths ["src"] 
+  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
+                                  [figwheel-sidecar "0.5.2"]]}}
+  ...
+ )
+```
+
+Next, you need to change how CIDER starts a `cljs-lein-repl`. This can be done by editing your `~/.emacs.el` or `~/.emacs.d/init.el` file, by setting plugin and dependency variables CIDER uses:
 
 ```elisp
 ;; ~/.emacs.el or ~/.emacs.d/init.el
@@ -356,9 +368,6 @@ Next, you need to include the CIDER nREPL middleware for figwheel. This can be d
       "(do (require 'figwheel-sidecar.repl-api)
            (figwheel-sidecar.repl-api/start-figwheel!)
            (figwheel-sidecar.repl-api/cljs-repl))")
-(add-to-list 'cider-jack-in-dependencies '("com.cemerick/piggieback" "0.2.1"))
-(add-to-list 'cider-jack-in-dependencies '("figwheel-sidecar" "0.5.2"))
-(add-to-list 'cider-jack-in-lein-plugins '("lein-figwheel" "0.5.2"))
 ```
 
 Now in Emacs, just put your cursor in a `.clj` or `.cljs` buffer that is part of the project you are configuring. 
