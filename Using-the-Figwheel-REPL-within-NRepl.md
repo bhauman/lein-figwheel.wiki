@@ -1,7 +1,5 @@
 # Using Figwheel within nREPL
 
-> Currently being edited
-
 [nREPL](https://github.com/clojure/tools.nrepl) is a Clojure network REPL that provides a Clojure REPL server and client, along with some common APIs of use to IDEs and other tools that may need to evaluate Clojure code in remote environments.
 
 The current default for connecting to a Clojure process remotely is nREPL. This is likely to change in the near future with the new [Socket REPL support](http://dev.clojure.org/display/design/Socket+Server+REPL) in Clojure 1.8.  Until then, nREPL continues to be the standard.
