@@ -303,6 +303,7 @@ And of course don't forget to add a link to your css in the `index.html`:
     <link href="css/style.css" rel="stylesheet" type="text/css"> 
   </head>
   <body>
+    <div id="app"></div>
     <script src="main.js" type="text/javascript"></script>
   </body>
 </html>
