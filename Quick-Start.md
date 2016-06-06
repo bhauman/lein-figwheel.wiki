@@ -283,7 +283,7 @@ Edit the `project.clj`
   :cljsbuild {
     :builds [{:id "dev"
               :source-paths ["src"]
-              :figwheel { :on-jsload "hello-seymore.core/render!" }
+              :figwheel true
               :compiler {:main hello-seymore.core } 
              }]
    }
