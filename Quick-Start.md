@@ -309,7 +309,7 @@ And of course don't forget to add a link to your css in the `index.html`:
 </html>
 ```
 
-Now restart Figwheel and edit the `style.css`:
+Now restart Figwheel, reload your index.html in the browser, and edit the `style.css`:
 
 ```css
 body {
