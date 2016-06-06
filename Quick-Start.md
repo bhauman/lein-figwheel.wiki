@@ -12,7 +12,7 @@ first. If you skip this you will probably suffer.
 
 ### Install Leiningen
 
-[Leiningen](http://leiningen.org/) is a terrific build tool for Clojure.  To use this tutorial you need to have [leiningen](http://leiningen.org/) installed on your machine. Please visit the [leiningen home page](http://leiningen.org/) to learn how to get lein running.
+[Leiningen](http://leiningen.org/) is a terrific build tool for Clojure.  To use this tutorial you need to have [leiningen](http://leiningen.org/) installed on your machine. Please visit the [leiningen home page](http://leiningen.org/) to learn how to get `lein` installed and running.
 
 ### The minimal setup
 
