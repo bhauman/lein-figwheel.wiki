@@ -422,6 +422,19 @@ Alternatively, instead of setting `cider-cljs-lein-repl` and using `cider-jack-i
 (global-set-key (kbd "C-c C-f") #'cider-figwheel-repl)
 ```
 
+Additionally there are times where you want to send block directly to the browser (as opposed to evaluating them in Emacs).
+
+```
+(defun user/cider-send-to-repl ()
+  (interactive)
+  (let ((s (buffer-substring-no-properties
+            (nth 0 (cider-last-sexp 'bounds))
+            (nth 1 (cider-last-sexp 'bounds)))))
+    (with-current-buffer (cider-current-connection)
+      (insert s)
+      (cider-repl-return))))
+```
+
 # The old way of connecting to nREPL:
 
 Everything below here refers to a deprecated way of connecting to a process running Figwheel with nREPL.
