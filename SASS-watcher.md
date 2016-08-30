@@ -2,7 +2,7 @@ This example shows how to add a SASS watcher to your Figwheel start script.
 
 This is just a dummy example to show you how to launch a process if you are using the lower level `figwheel-sidecar` component composition.  
 
-**The most straightforward way to use a CSS preprocessor** is to simply launch the preprocessor from the command line and make sure the target directory for the output CSS files is a directory configured in your `:css-dirs` parameter.
+**The most straightforward way to use a CSS preprocessor** is to simply launch the preprocessor from the command line and make sure the target directory for the output CSS files is a directory configured in your `:css-dirs` parameter. See [lein-cooper](https://yobriefca.se/lein-cooper/) for a familiar way to launch processes from lein.
 
 > Make sure you're using Figwheel 0.5.0+ and have [SASS](http://sass-lang.com) installed.
 
