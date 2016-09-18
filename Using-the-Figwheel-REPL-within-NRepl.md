@@ -342,7 +342,7 @@ After that, install the CIDER package:
 M-x package-install [RET] cider [RET]
 ```  
 
-This should install the latest stable CIDER version, which is **0.12.0**
+This should install the latest stable CIDER version, which is **0.13.0**
 
 You'll first want to make sure that you've got `piggieback` and `figwheel-sidecar` dependencies in your `project.clj`:
 
