@@ -40,9 +40,9 @@ Now you will need edit the `project.clj` as follows:
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.170"]]
-  :plugins [[lein-figwheel "0.5.0-1"]]
+  :dependencies [[org.clojure/clojure "1.8.0"]
+                 [org.clojure/clojurescript "1.9.229"]]
+  :plugins [[lein-figwheel "0.5.7"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -161,7 +161,15 @@ As you can see, side-effects from print functions happen on every reload. This m
 
 Let's create a simple program for demonstration purposes. This is going to be a bare bones program that uses the [sablono](https://github.com/r0man/sablono) ClojureScript interface to React.js.
 
-First add `[sablono "0.3.6"]` to the `:dependencies` list in your `project.clj`.
+First add
+
+```clojure
+[cljsjs/react "15.2.1-1"]
+[cljsjs/react-dom "15.2.1-1"]
+[sablono "0.7.4"]
+```
+
+to the `:dependencies` list in your `project.clj`.
 
 You will need to restart Figwheel to pick up the new dependency.
 
@@ -197,7 +205,7 @@ Now, edit your `src/hello_seymore/core.cljs` file:
                     "Thumbs up"]]]))
 
 (defn render! []
-  (.render js/React
+  (.render js/ReactDOM
            (like-seymore app-state)
            (.getElementById js/document "app")))
 
@@ -235,7 +243,7 @@ Updated `core.cljs`:
 (defonce app-state (atom { :likes 0 }))
 
 (defn render! []
-  (.render js/React
+  (.render js/ReactDOM
            (like-seymore app-state)
            (.getElementById js/document "app")))
 
@@ -275,10 +283,12 @@ Edit the `project.clj`
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.170"]
-                 [sablono "0.3.6"]]
-  :plugins [[lein-figwheel "0.5.0-1"]]
+  :dependencies [[org.clojure/clojure "1.8.0"]
+                 [org.clojure/clojurescript "1.9.229"]
+                 [cljsjs/react "15.2.1-1"]
+                 [cljsjs/react-dom "15.2.1-1"]
+                 [sablono "0.7.4"]]
+  :plugins [[lein-figwheel "0.5.7"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -327,10 +337,12 @@ In this case your build config would look like this:
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.170"]
-                 [sablono "0.3.6"]]
-  :plugins [[lein-figwheel "0.5.0-1"]]
+  :dependencies [[org.clojure/clojure "1.8.0"]
+                 [org.clojure/clojurescript "1.9.229"]
+                 [cljsjs/react "15.2.1-1"]
+                 [cljsjs/react-dom "15.2.1-1"]
+                 [sablono "0.7.4"]]
+  :plugins [[lein-figwheel "0.5.7"]]
   :clean-targets [:target-path "out"]
   :cljsbuild {
     :builds [{:id "dev"
@@ -358,10 +370,12 @@ Now you need to change your build config to output your compiled ClojureScript t
 
 ```clojure
 (defproject hello-seymore "0.1.0-SNAPSHOT"
-  :dependencies [[org.clojure/clojure "1.7.0"]
-                 [org.clojure/clojurescript "1.7.170"]
-                 [sablono "0.3.6"]]
-  :plugins [[lein-figwheel "0.5.0-1"]]
+  :dependencies [[org.clojure/clojure "1.8.0"]
+                 [org.clojure/clojurescript "1.9.229"]
+                 [cljsjs/react "15.2.1-1"]
+                 [cljsjs/react-dom "15.2.1-1"]
+                 [sablono "0.7.4"]]
+  :plugins [[lein-figwheel "0.5.7"]]
   :clean-targets ^{:protect false} [:target-path "out" "resources/public/cljs"] ;; Add "resources/public/cljs"
   :cljsbuild {
     :builds [{:id "dev"
@@ -374,8 +388,8 @@ Now you need to change your build config to output your compiled ClojureScript t
                          :output-dir "resources/public/cljs/out"} 
              }]
    }
-   :figwheel {
-      :css-dirs ["resources/public/css"]
+   :figwheel { 
+      :css-dirs ["resources/public/css"] ;; <-- Add "resources/public/"
    }
 )
 ```
