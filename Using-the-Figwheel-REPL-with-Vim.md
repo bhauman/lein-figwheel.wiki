@@ -5,7 +5,7 @@
 
 # Use
 
-Start the Figwheel process and run in Vim:
+Start the Figwheel process and run following command to connect Fireplace to Figwheel REPL (instead of the default Rhino repl):
 
 ```vim
 :Piggieback (figwheel-sidecar.repl-api/repl-env)
