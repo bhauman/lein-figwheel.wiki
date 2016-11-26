@@ -435,6 +435,10 @@ Additionally there are times where you want to send block directly to the browse
       (cider-repl-return))))
 ```
 
+# Integration with Vim
+
+[https://github.com/bhauman/lein-figwheel/wiki/Using-the-Figwheel-REPL-with-Vim](https://github.com/bhauman/lein-figwheel/wiki/Using-the-Figwheel-REPL-with-Vim)
+
 # The old way of connecting to nREPL:
 
 Everything below here refers to a deprecated way of connecting to a process running Figwheel with nREPL.
