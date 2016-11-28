@@ -33,7 +33,8 @@ First, we add a build to produce the Javascript for the worker. Use a distinct s
 We didn't provide a `:main` compiler option in the preceding config, because the ClojureScript compiler expects a `document` to be present so it can inject Closure directives. In development we'll need to bootstrap Closure ourselves with a script like the following `bootstrap_worker.js`:
 
 ```javascript
-CLOSURE_BASE_PATH = "compiled/out_worker/goog/"
+
+CLOSURE_BASE_PATH = "compiled/out_worker/goog/";
 /**
  * Imports a script using the Web Worker importScript API.
  *
@@ -47,8 +48,8 @@ this.CLOSURE_IMPORT_SCRIPT = (function(global) {
     };
 })(this);
 
-BASE_PATH = "compiled/";
-importScripts(CLOSURE_BASE_PATH + "base.js");
+if(typeof goog == "undefined") importScripts(CLOSURE_BASE_PATH + "base.js");
+
 importScripts("compiled/worker.js");
 goog.require('figwheel_worker_example.worker');
 ```
