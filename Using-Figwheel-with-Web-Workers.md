@@ -1,4 +1,4 @@
-_NOTE: The following documentation is for a future release of Figwheel and will not work yet... If you want to try it, install the branch [here](https://github.com/yetanalytics/lein-figwheel/tree/web_worker_client)_
+_NOTE: The following documentation is for a future release of Figwheel... If you want to try it out, install from master._
 
 The [Web Workers](https://www.html5rocks.com/en/tutorials/workers/basics/) API provides a way to spawn additional javascript processes in [supported browsers](http://caniuse.com/#feat=webworkers). Because Web Workers don't have access to the DOM, much of the development tooling we are used to won't work, but Figwheel can do it with a little help:
 
