@@ -85,7 +85,7 @@ In order to access figwheel from the Clojure REPL, we need to add `figwheel-side
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles {:dev {:dependencies [[figwheel-sidecar "0.5.2"]]
+  :profiles {:dev {:dependencies [[figwheel-sidecar "0.5.8"]]
                    :source-paths ["cljs_src"] }}
   ...
  )
