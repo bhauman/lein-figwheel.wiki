@@ -161,7 +161,7 @@ For that, we need to add [piggieback nREPL middleware](https://github.com/cemeri
   ...
   :source-paths ["src"] 
   :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"] <-- Note
-                                  [figwheel-sidecar "0.5.0-1"]]
+                                  [figwheel-sidecar "0.5.8"]]
                    :source-paths ["cljs_src"] }}
   :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]} <-- Note
   ...
@@ -292,7 +292,7 @@ First, let's add the "dev" source path that is only available at development tim
   ...
   :source-paths ["src"] 
   :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
-                                  [figwheel-sidecar "0.5.0-1"]]
+                                  [figwheel-sidecar "0.5.8"]]
                    :source-paths ["cljs_src" "dev"] }} ;; <-- Note the addition of "dev"
   :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
   ...
@@ -351,7 +351,7 @@ You'll first want to make sure that you've got `piggieback` and `figwheel-sideca
   ...
   :source-paths ["src"] 
   :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
-                                  [figwheel-sidecar "0.5.2"]]}}
+                                  [figwheel-sidecar "0.5.8"]]}}
   ...
  )
 ```
