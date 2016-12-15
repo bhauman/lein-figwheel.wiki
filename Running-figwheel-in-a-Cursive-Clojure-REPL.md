@@ -120,3 +120,12 @@ Next, add the `:open-file-command` option to the root level `:figwheel` configur
   :figwheel {:open-file-command "open-in-intellij"}
   ...)
 ```
+
+An alternative is to use the `idea` [command line launcher tool](https://www.jetbrains.com/help/idea/2016.3/creating-a-command-line-tool.html) that IntelliJ provides.
+
+```clj
+(defproject figwheel-test "0.1.0-SNAPSHOT"
+  ...
+  :figwheel {:open-file-command "idea"}
+  ...)
+```
