@@ -121,11 +121,13 @@ Next, add the `:open-file-command` option to the root level `:figwheel` configur
   ...)
 ```
 
-An alternative is to use the `idea` [command line launcher tool](https://www.jetbrains.com/help/idea/2016.3/creating-a-command-line-tool.html) that IntelliJ provides.
+An alternative is to use the `idea` [command line launcher tool](https://www.jetbrains.com/help/idea/2016.3/creating-a-command-line-tool.html) that IntelliJ provides instead of making a CURL call.
 
-```clj
-(defproject figwheel-test "0.1.0-SNAPSHOT"
-  ...
-  :figwheel {:open-file-command "idea"}
-  ...)
+```
+#!/bin/sh
+FILENAME=$1
+LINENUM=$2
+COLNUM=$3
+
+idea $1:$2
 ```
