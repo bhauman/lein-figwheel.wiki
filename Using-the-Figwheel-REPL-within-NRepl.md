@@ -215,7 +215,7 @@ cljs.user>
 Note that you will have to have figwheel setup correctly and will have to
 open your application in the browser before the `cljs.user>` prompt will appear.
 
-Please remember that using figwheel withing nREPL is still considered advanced level setup. If you are still new to Figwheel and CLJS development, this is probably not the place to start.   
+Please remember that using figwheel within nREPL is still considered advanced level setup. If you are still new to Figwheel and CLJS development, this is probably not the place to start.   
 
 ### Figwheel system api available in nREPL 
 
