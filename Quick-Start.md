@@ -232,7 +232,7 @@ Something else to notice is that the call to `add-watch` is getting called over 
 
 Also, you will notice that we have a top level call to `render!` at the end of the file. This forces a re-render every time the file is loaded. This is helpful so that we will render app changes as we edit the file.
 
-Remove the `like-seymore` function from the `core.cljs` file and add it to its own file `src/hello_symore/components.cljs`.
+Remove the `like-seymore` function from the `core.cljs` file and add it to its own file `src/hello_seymore/components.cljs`.
 
 Updated `core.cljs`:
 ```clojure
