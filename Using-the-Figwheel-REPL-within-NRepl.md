@@ -28,7 +28,7 @@ source paths.
 
 A typical `project.clj` for a figwheel project:
 
-```
+```clojure
 (defproject repler "0.1.0-SNAPSHOT"
   :dependencies [[org.clojure/clojure "1.7.0"]
                  [org.clojure/clojurescript "1.7.170"]]
@@ -55,7 +55,7 @@ if you have any `.clj` or `.cljc` files in your `cljs` source directories. When 
  
 We can fix this by either setting the root level `:source-paths` like this:
 
-```
+```clojure
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src" "cljs_src"] ;; <--- Note classpath
@@ -65,7 +65,7 @@ We can fix this by either setting the root level `:source-paths` like this:
 
 or use lein profile merging to alter the `:source-paths`. 
 
-```
+```clojure
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
@@ -81,7 +81,7 @@ on your deployment goals and how you are sharing code within your project.
 
 In order to access figwheel from the Clojure REPL, we need to add `figwheel-sidecar` as a development time dependency:
 
-```
+```clojure
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
@@ -156,7 +156,7 @@ evals them in a ClojureScript REPL.
 
 For that, we need to add [piggieback nREPL middleware](https://github.com/cemerick/piggieback) to our `project.clj` as dependency and nrepl-middleware:
 
-```
+```clojure
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
@@ -287,7 +287,7 @@ When you start a Clojure process, it looks for a `user.clj` on your classpath an
 
 First, let's add the "dev" source path that is only available at development time:
 
-```
+```clojure
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
@@ -301,7 +301,7 @@ First, let's add the "dev" source path that is only available at development tim
 
 Now all we need to do is create `dev/user.clj`:
 
-```
+```clojure
 (ns user
   (:use [figwheel-sidecar.repl-api :as ra]))
 
