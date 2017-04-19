@@ -8,7 +8,7 @@ Edit your `.emacs` or `init.el` and add a function like the following:
 ```elisp
 (defun figwheel-repl ()
   (interactive)
-  (run-clojure "lein figwheel"))
+  (inf-clojure "lein figwheel"))
 
 (add-hook 'clojure-mode-hook #'inf-clojure-minor-mode)
 ```
@@ -43,7 +43,7 @@ Edit your `.emacs` or `init.el` and add a function like the following if you are
 ```elisp
 (defun figwheel-repl ()
   (interactive)
-  (run-clojure "lein trampoline run -m clojure.main script/repl.clj"))
+  (inf-clojure "lein trampoline run -m clojure.main script/repl.clj"))
 
 (add-hook 'clojure-mode-hook #'inf-clojure-minor-mode)
 ```
