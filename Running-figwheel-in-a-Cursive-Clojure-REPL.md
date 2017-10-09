@@ -109,8 +109,9 @@ To open files within IntelliJ from the figwheel error message, create a ~/bin/op
 FILENAME=$1
 LINENUM=$2
 
-curl -silent -o /dev/null http://127.0.0.1:63330/file?file=$FILENAME\&line=$LINENUM
+curl -silent -o /dev/null http://localhost:63342/api/file/$FILENAME:$LINENUM
 ```
+To allow API access without manually accepting each request search the settings for "allow unsigned requests" and check the corresponding checkbox.
 
 Next, add the `:open-file-command` option to the root level `:figwheel` configuration in `project.clj`:
 
