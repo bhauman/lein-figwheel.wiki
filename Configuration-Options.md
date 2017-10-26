@@ -47,6 +47,8 @@ serverside configs (`:figwheel {...}` on your "root" level) and per-build, or cl
 - `:nrepl-middleware ["cider.nrepl/cider-middleware" "cemerick.piggieback/wrap-cljs-repl"]`:
   Middleware to load with the nREPL.  Default: none
 
+- `:cljs-build-fn your-ns/your-fn` (advanced!) Supply a custom build function. The default is `figwheel-sidecar.components.cljs-autobuild/figwheel-build`. You can "wrap" this function to perform actions at the start/end of a build. The argument can be either a fully qualified symbol or a function.
+
 ## Client:
 
 - `:websocket-host :js-client-host`:
