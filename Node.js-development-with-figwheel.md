@@ -5,7 +5,7 @@
 
 # Node.js *standalone application* development with figwheel
 
-(*Last tested with: clojurescript "1.7.107", figwheel "0.3.9"*)
+(*Last tested with: clojurescript "1.8.51", figwheel "0.5.14"*)
 
 You want to write a program in Clojurescript that you can run with Node and you want to connect figwheel to it. You need to:
 
