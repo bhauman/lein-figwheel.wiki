@@ -9,7 +9,7 @@ then simply copy and paste:
     cd ~/.vim/bundle
     git clone git://github.com/jpalardy/vim-slime.git
 
-In the case of Neovim, I can recommend the vim-plug handler.  Your init.vim could look similar to:
+In the case of Neovim, I can recommend the [vim-plug](https://github.com/junegunn/vim-plug) handler.  Your init.vim could look similar to:
 
     call plug#begin('~/.config/nvim/plugged')
     
@@ -18,4 +18,3 @@ In the case of Neovim, I can recommend the vim-plug handler.  Your init.vim coul
     call plug#end()
     
     let g:slime_target = "tmux"
-
