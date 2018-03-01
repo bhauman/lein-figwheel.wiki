@@ -1,3 +1,5 @@
+**NB: This workaround probably won't be needed soon, see https://github.com/bhauman/lein-figwheel/pull/659**
+
 The [Web Workers](https://www.html5rocks.com/en/tutorials/workers/basics/) API provides a way to spawn additional javascript processes in [supported browsers](http://caniuse.com/#feat=webworkers). Because Web Workers don't have access to the DOM, much of the development tooling we are used to won't work, but Figwheel can do it with a little help:
 
 ### Worker ClojureScript Compilation
