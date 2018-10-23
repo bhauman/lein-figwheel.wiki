@@ -4,9 +4,7 @@
 
 The current default for connecting to a Clojure process remotely is nREPL. This is likely to change in the near future with the new [Socket REPL support](http://dev.clojure.org/display/design/Socket+Server+REPL) in Clojure 1.8.  Until then, nREPL continues to be the standard.
 
-In the past it has been very challenging to get a ClojureScript/Figwheel REPL up and running over a nREPL connection.  This has changed recently as new versions of leiningen and Figwheel have enabled this to work with much less configuration.
-
-Even though this has recently become easier, you should still consider setting up a workflow that includes nREPL as an advanced undertaking as it requires a lot of contextual knowledge of the Clojure environment if something goes wrong.
+In the past it has been very challenging to get a ClojureScript/Figwheel REPL up and running over a nREPL connection.  This has changed recently as new versions of leiningen and Figwheel have enabled this to work with much less configuration. Even though this has recently become easier, you should still consider setting up a workflow that includes nREPL as an advanced undertaking as it requires a lot of contextual knowledge of the Clojure environment if something goes wrong.
 
 It's important to note that when you run `lein repl` it defaults to an nREPL based session.
 
@@ -85,7 +83,7 @@ In order to access figwheel from the Clojure REPL, we need to add `figwheel-side
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles {:dev {:dependencies [[figwheel-sidecar "0.5.8"]]
+  :profiles {:dev {:dependencies [[figwheel-sidecar "0.5.16"]]
                    :source-paths ["cljs_src"] }}
   ...
  )
@@ -154,16 +152,27 @@ CLJS REPL to work over an nREPL connection we will need to install nREPL
 middleware that intercepts the nREPL input messages and 
 evals them in a ClojureScript REPL.
 
-For that, we need to add [piggieback nREPL middleware](https://github.com/cemerick/piggieback) to our `project.clj` as dependency and nrepl-middleware:
+For that, we need to add [piggieback nREPL middleware](https://github.com/nrepl/piggieback) to our `project.clj` as dependency and nrepl-middleware:
 
 ```clojure
 (defproject repler "0.1.0-SNAPSHOT"
-  ...
+  :plugins  [[lein-figwheel "0.5.16"]
+            [lein-cljsbuild "1.1.7" :exclusions [[org.clojure/clojure]]]]
   :source-paths ["src"] 
-  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"] <-- Note
-                                  [figwheel-sidecar "0.5.8"]]
-                   :source-paths ["cljs_src"] }}
-  :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]} <-- Note
+  :cljsbuild {:builds [{:id "dev"
+                        :source-paths ["cljs_src"]
+                        :figwheel {:open-urls ["http://localhost:3449/index.html"]}
+                        :compiler {:main <your-ns>.core
+                                   :asset-path "js/compiled/out"
+                                   :output-to "resources/public/js/compiled/app.js"
+                                   :output-dir "resources/public/js/compiled/out"
+                                   :pretty-print false}}]}
+                                   
+  :profiles {:dev {:dependencies [[cider/piggieback "0.3.10"] <-- Note
+                                  [figwheel-sidecar "0.5.16"]]
+                   :source-paths ["cljs_src"]
+                   :repl-options {:nrepl-middleware [cider.piggieback/wrap-cljs-repl]}}}  <-- Note
+                     
   ...
  )
 ```
@@ -171,7 +180,6 @@ For that, we need to add [piggieback nREPL middleware](https://github.com/cemeri
 ### Start Figwheel REPL within nREPL
 
 Now we have everything we need to use the Figwheel REPL from nREPL.
-
 
 To verify that this is working launch nREPL again from lein:
 
@@ -291,10 +299,10 @@ First, let's add the "dev" source path that is only available at development tim
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
-                                  [figwheel-sidecar "0.5.8"]]
+  :profiles {:dev {:dependencies [[cider/piggieback "0.3.10"]
+                                  [figwheel-sidecar "0.5.16"]]
                    :source-paths ["cljs_src" "dev"] }} ;; <-- Note the addition of "dev"
-  :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
+  :repl-options {:nrepl-middleware [cider.piggieback/wrap-cljs-repl]}
   ...
  )
 ```
@@ -316,17 +324,23 @@ After this, when you run `lein repl`, the `user.clj` file will be loaded and you
 
 # Integration with Emacs/CIDER
 
-> **Super Advanced**
+> **Advanced**
 
-Once you have nREPL working, you may want integrate this setup with Emacs via CIDER. [CIDER](https://github.com/clojure-emacs/cider) is the **C**lojure **I**nteractive **D**evelopment **E**nvironment that **R**ocks.
+## Quick and manual setup (existing cider users)
 
-Please see the excellent Brave and True guide on setting up [Emacs for Clojure](http://www.braveclojure.com/basic-emacs/)
+The steps above for starting cljs-repl within nrepl should work. Instead of starting a separate `lein repl`, start a standard `cider-jack-in` command to start a standard cider nrepl. Then the following commands would start a cljs repl and evaluating cljs forms should work as expected.
 
-## Leiningen
+        (use 'figwheel-sidecar.repl-api)
+	(start-figwheel!)
+	(cljs-repl)
 
-First, in order for this to work in emacs, you need to already have [clojure-mode](https://github.com/clojure-emacs/clojure-mode) installed.
+Steps to automate these commands can be found below, but beware they may not be always working due to backward incompatible changes by Cider releases. The above manual steps are a safe fallback.
 
-Then [install the latest stable CIDER Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
+## Detailed and automated setup (does not work in all versions)
+
+Once you have nREPL working, you may want integrate this setup with Emacs via CIDER. [CIDER](https://github.com/clojure-emacs/cider). Please see the excellent Brave and True guide on setting up [Emacs for Clojure](http://www.braveclojure.com/basic-emacs/).
+
+Install the latest stable [CIDER Emacs package](https://github.com/clojure-emacs/cider#installation-via-packageel):
 
 First add the following to your `~/.emacs.el` or `~/.emacs.d/init.el` file, to ensure you're using MELPA Stable
 
@@ -342,7 +356,7 @@ After that, install the CIDER package:
 M-x package-install [RET] cider [RET]
 ```  
 
-This should install the latest stable CIDER version, which is **0.13.0**
+This should install the latest stable CIDER version, which is **0.18.0**
 
 You'll first want to make sure that you've got `piggieback` and `figwheel-sidecar` dependencies in your `project.clj`:
 
@@ -350,11 +364,16 @@ You'll first want to make sure that you've got `piggieback` and `figwheel-sideca
 (defproject repler "0.1.0-SNAPSHOT"
   ...
   :source-paths ["src"] 
-  :profiles {:dev {:dependencies [[com.cemerick/piggieback "0.2.1"]
-                                  [figwheel-sidecar "0.5.8"]]}}
+  :profiles {:dev {:dependencies [[cider/piggieback "0.3.10"]
+                                  [figwheel-sidecar "0.5.16"]]}}
   ...
  )
 ```
+
+See complete config above in nrepl setup.
+
+**Note: the following instructions don't work for cider 0.18 and was likely working for previous versions. Use with caution.**
+
 
 Next, you need to change how CIDER starts a `cljs-lein-repl`. This can be done by editing your `~/.emacs.el` or `~/.emacs.d/init.el` file:
 
