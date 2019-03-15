@@ -1,6 +1,6 @@
 ### Can I serve my files from my own server?
 
-Yes. In fact, this is considered the normal way of using Figwheel. Figwheel connects to `ws://localhost:3449/figwheel-ws` by default regardless of where you are serving the hosting HTML page from. If you client can load the compiled CLJS files then so can Figwheel.  
+Yes. In fact, this is considered the normal way of using Figwheel. Figwheel connects to `ws://localhost:3449/figwheel-ws` by default regardless of where you are serving the hosting HTML page from. If your client can load the compiled CLJS files then so can Figwheel.  
 
 It is in no way necessary to use Figwheel's static file server in order to use Figwheel.
 
