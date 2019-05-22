@@ -1,10 +1,10 @@
 This has been tested with the following versions (but may work with
 other versions as well):
 
-* `figwheel-sidecar "0.5.15"`
-* `cursive clojure 1.6.3-2018.1`
-* `clojure 1.9.0`
-* `clojurescript 1.10.238`
+* `figwheel-sidecar "0.5.18"`
+* `cursive clojure 1.8.2-eap3-2019.1`
+* `clojure 1.10.0`
+* `clojurescript 1.10.520`
 
 However, it breaks [checkout dependencies](https://github.com/technomancy/leiningen/blob/master/doc/TUTORIAL.md#checkout-dependencies), so beware if you rely on them!
 
@@ -37,10 +37,10 @@ Your `:dependencies` and `:plugins` should look like the following:
 ```clj
 (defproject figwheel-test "0.1.0-SNAPSHOT"
   ...
-  :dependencies [[org.clojure/clojure "1.9.0"]
-                 [org.clojure/clojurescript "1.10.238"]
+  :dependencies [[org.clojure/clojure "1.10.0"]
+                 [org.clojure/clojurescript "1.10.520"]
                  [org.clojure/core.async "0.4.474"]
-                 [figwheel-sidecar "0.5.15"]]
+                 [figwheel-sidecar "0.5.18"]]
 
   :plugins [[lein-cljsbuild "1.1.7"]]
   ...)
