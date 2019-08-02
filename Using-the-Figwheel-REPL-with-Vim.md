@@ -3,6 +3,7 @@
 - https://github.com/tpope/vim-fireplace
 - Figwheel >= 0.5.8
 - Sidecar >= 0.5.8
+- Cider >= 0.21 (see below for older Cider versions)
 
 ## Setup
 
@@ -15,15 +16,17 @@ As of v0.5.8, after following the [setup guide](https://github.com/bhauman/lein-
   :profiles
   {:dev
    {:dependencies [[figwheel-sidecar "0.5.8"]
-                   [com.cemerick/piggieback "0.2.1"]]
+                   [cider/piggieback "0.4.1"]]
     :source-paths ["src/cljs"]
     :plugins      [[lein-figwheel "0.5.8"]]}
     ...
   }
-  :repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}
+  :repl-options {:nrepl-middleware [cider.piggieback/wrap-cljs-repl]}
   ...
 }
 ```
+
+Note: previous versions of Cider used: `[com.cemerick/piggieback "0.2.1"]` and `cemerick.piggieback/wrap-cljs-repl` for the middleware.
 
 ## Start figwheel
 
@@ -52,4 +55,10 @@ Run the following command to connect Fireplace to the Figwheel REPL (instead of 
 
 ```vim
 :Piggieback (figwheel-sidecar.repl-api/repl-env)
+```
+
+For Fireplace 2.0:
+
+```vim
+:CljEval (cider.piggieback/cljs-repl (figwheel-sidecar.repl-api/repl-env))
 ```
