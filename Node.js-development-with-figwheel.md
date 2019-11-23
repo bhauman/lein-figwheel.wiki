@@ -46,7 +46,7 @@ A minimal script:
   :figwheel {})
 ```
 
-Thanks to `:main`, the resulting `figwheel4node_server_with_figwheel.js` connect script will contain all the necessary imports etc. (in addition to an invocation of `figwheeel.client/start`) to be runnable directly by Node.
+Thanks to `:main`, the resulting `figwheel4node_server_with_figwheel.js` connect script will contain all the necessary imports etc. (in addition to an invocation of `figwheel.client/start`) to be runnable directly by Node.
 
 3) Install dependencies (figwheel will warn you if missing):
 
