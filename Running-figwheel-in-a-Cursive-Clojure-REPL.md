@@ -122,13 +122,13 @@ Next, add the `:open-file-command` option to the root level `:figwheel` configur
   ...)
 ```
 
-An alternative is to use the `idea` [command line launcher tool](https://www.jetbrains.com/help/idea/2016.3/creating-a-command-line-tool.html) that IntelliJ provides instead of making a CURL call.
+An alternative is to use the `idea` [command line launcher tool](https://www.jetbrains.com/help/idea/opening-files-from-command-line.html) that IntelliJ provides instead of making a CURL call.
 
 ```
 #!/bin/sh
 FILENAME=$1
-LINENUM=$2
-COLNUM=$3
+LINENUM=${2:-1}
+COLNUM=${3:-0}
 
-idea $1:$2
+idea --line $LINENUM --column $COLNUM $FILENAME
 ```
